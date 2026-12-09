@@ -33,7 +33,7 @@ export default function SettingsTab({ coachData, onUpdate }: SettingsTabProps) {
     ? Math.ceil((trialEndDate.getTime() - Date.now()) / (1000 * 60 * 60 * 24))
     : 0;
 
-  console.log("🔍 Trial Debug:", {
+  console.log("Trial Debug:", {
     subscriptionStatus: coachData.subscriptionStatus,
     trialEndDate,
     trialStartDate,
@@ -49,7 +49,7 @@ export default function SettingsTab({ coachData, onUpdate }: SettingsTabProps) {
       // Determine if this is a renewal or initial payment
       const isRenewal = coachData.subscriptionStatus === "expired";
 
-      console.log("🔐 Starting subscription payment for coach:", coachData.id, isRenewal ? "(Renewal)" : "(Initial)");
+      console.log("Starting subscription payment for coach:", coachData.id, isRenewal ? "(Renewal)" : "(Initial)");
 
       // Call backend to create Stripe Checkout session
       const response = await fetch(
@@ -91,7 +91,7 @@ export default function SettingsTab({ coachData, onUpdate }: SettingsTabProps) {
       setPaymentLoading(true);
       setPaymentError(null);
 
-      console.log("🔐 Opening Stripe Customer Portal for:", coachData.stripeCustomerId);
+      console.log("Opening Stripe Customer Portal for:", coachData.stripeCustomerId);
 
       if (!coachData.stripeCustomerId) {
         throw new Error("No customer ID found. Please contact support.");
@@ -148,7 +148,7 @@ export default function SettingsTab({ coachData, onUpdate }: SettingsTabProps) {
                   : "bg-yellow-900 text-yellow-300"
               }`}
             >
-              {coachData.stripeAccountComplete ? "✓ Connected" : "⚠ Pending"}
+              {coachData.stripeAccountComplete ? "✓ Connected" : "Pending"}
             </span>
           </div>
           <div className="flex justify-between items-center">
@@ -195,10 +195,10 @@ export default function SettingsTab({ coachData, onUpdate }: SettingsTabProps) {
                 "✓ Paid Subscription"}
               {!coachData.hasPaidSubscription &&
                 coachData.subscriptionStatus === "trial" &&
-                "🎁 Free Trial Active"}
+                "Free Trial Active"}
               {coachData.subscriptionStatus === "pending_payment" &&
-                "⚠ Payment Required"}
-              {coachData.subscriptionStatus === "expired" && "⚠ Expired"}
+                "Payment Required"}
+              {coachData.subscriptionStatus === "expired" && "Expired"}
               {!coachData.subscriptionStatus && "N/A"}
             </span>
           </div>
@@ -387,7 +387,7 @@ export default function SettingsTab({ coachData, onUpdate }: SettingsTabProps) {
             coachData.status !== "pending" && (
               <div className="mt-4 p-4 bg-red-900 border border-red-700 rounded-lg">
                 <h4 className="text-red-200 font-semibold mb-2">
-                  💳 Subscription Payment Required
+                  Subscription Payment Required
                 </h4>
                 <p className="text-red-300 text-sm mb-4">
                   Your subscription requires payment of £
@@ -491,7 +491,7 @@ export default function SettingsTab({ coachData, onUpdate }: SettingsTabProps) {
             daysRemaining <= 0 && (
               <div className="mt-4 p-4 bg-red-900 border border-red-700 rounded-lg">
                 <h4 className="text-red-200 font-semibold mb-2">
-                  💳 Trial Expired - Payment Required
+                  Trial Expired - Payment Required
                 </h4>
                 <p className="text-red-300 text-sm mb-4">
                   Your free trial has ended. Pay £{getSubscriptionPrice()} to

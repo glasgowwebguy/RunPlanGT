@@ -3,7 +3,7 @@ import { getFirestore } from "firebase/firestore";
 import { getAuth } from "firebase/auth";
 
 // Firebase web config for the main RunPlan project (plans, Strava data).
-// 👉 Values come from .env.local - see .env.example. Get them from the
+// Values come from .env.local - see .env.example. Get them from the
 //    Firebase console: Project settings → General → Your apps → Web app.
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,

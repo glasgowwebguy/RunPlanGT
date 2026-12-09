@@ -11,7 +11,7 @@ export async function fixCoachTrialStatus(
   trialMonths: number = 8
 ) {
   try {
-    console.log(`🔧 Fixing trial status for coach: ${coachId}`);
+    console.log(`Fixing trial status for coach: ${coachId}`);
 
     // Get current coach data
     const coachRef = doc(coachDb, "coaches", coachId);
@@ -23,7 +23,7 @@ export async function fixCoachTrialStatus(
     }
 
     const coachData = coachSnap.data();
-    console.log("📊 Current data:", {
+    console.log("Current data:", {
       status: coachData.status,
       subscriptionStatus: coachData.subscriptionStatus,
       trialEndDate: coachData.trialEndDate,
@@ -48,8 +48,8 @@ export async function fixCoachTrialStatus(
     });
 
     console.log("✅ Coach trial status updated successfully!");
-    console.log(`📅 Trial ends: ${trialEnd.toLocaleDateString("en-GB")}`);
-    console.log(`🎁 Trial duration: ${trialMonths} months`);
+    console.log(`Trial ends: ${trialEnd.toLocaleDateString("en-GB")}`);
+    console.log(`Trial duration: ${trialMonths} months`);
 
     return true;
   } catch (error) {

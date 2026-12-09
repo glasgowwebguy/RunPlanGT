@@ -220,7 +220,7 @@ function getCoachNotificationEmail(
     <body>
       <div class="container">
         <div class="header">
-          <h1>🎯 New Review Request</h1>
+          <h1>New Review Request</h1>
         </div>
         <div class="content">
           <h2>Hi ${coachName},</h2>
@@ -248,7 +248,7 @@ function getCoachNotificationEmail(
             }
           </div>
           
-          <p><strong>💰 Your Earnings:</strong> £${earnings.toFixed(2)}</p>
+          <p><strong>Your Earnings:</strong> £${earnings.toFixed(2)}</p>
           
           <p>The complete training plan is attached to this email as a JSON file. You can also download it from your dashboard.</p>
           
@@ -349,7 +349,7 @@ function getRunnerFeedbackEmail(
     <body>
       <div class="container">
         <div class="header">
-          <h1>📋 Your Training Plan Review</h1>
+          <h1>Your Training Plan Review</h1>
         </div>
         <div class="content">
           <h2>Hi ${runnerName},</h2>
@@ -362,7 +362,7 @@ function getRunnerFeedbackEmail(
           
           ${
             hasUpdatedPlan
-              ? "<p><strong>✨ Updated Plan Attached</strong><br/>Your coach has included a modified version of your training plan.</p>"
+              ? "<p><strong>Updated Plan Attached</strong><br/>Your coach has included a modified version of your training plan.</p>"
               : ""
           }
           
@@ -397,14 +397,14 @@ function getCoachApprovalEmail(coachName, isTrialMode, trialEndDate) {
       <body>
         <div class="container">
           <div class="header">
-            <h1>🎉 Welcome to RunPlan Coach Network!</h1>
+            <h1>Welcome to RunPlan Coach Network!</h1>
           </div>
           <div class="content">
             <h2>Congratulations ${coachName}!</h2>
             <p>Your coach profile has been approved and is now LIVE on RunPlan.</p>
             
             <div class="trial-box">
-              <h3>🎁 8-Month Free Trial Active</h3>
+              <h3>8-Month Free Trial Active</h3>
               <p><strong>Trial ends:</strong> ${trialEndDate}</p>
               <p>No payment required - start earning immediately!</p>
             </div>
@@ -447,7 +447,7 @@ function getCoachApprovalEmail(coachName, isTrialMode, trialEndDate) {
       <body>
         <div class="container">
           <div class="header">
-            <h1>🎉 Welcome to RunPlan Coach Network!</h1>
+            <h1>Welcome to RunPlan Coach Network!</h1>
           </div>
           <div class="content">
             <h2>Congratulations ${coachName}!</h2>
@@ -549,7 +549,7 @@ function getSubscriptionExpiredEmail(coachName, expiryDate) {
         <p>Your RunPlan coach subscription expired on <strong>${new Date(expiryDate).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}</strong>.</p>
 
         <div style="background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin: 20px 0;">
-          <p style="margin: 0; color: #856404;"><strong>⚠️ Important:</strong> You will no longer receive review requests or appear in the coach directory until you renew your subscription.</p>
+          <p style="margin: 0; color: #856404;"><strong>Important:</strong> You will no longer receive review requests or appear in the coach directory until you renew your subscription.</p>
         </div>
 
         <p><strong>Renew today to continue:</strong></p>
@@ -1506,7 +1506,7 @@ app.post("/api/admin/approve-coach", async (c) => {
 
     await sendEmail(env, {
       to: coach.email,
-      subject: "Welcome to RunPlan Coach Network! 🎉",
+      subject: "Welcome to RunPlan Coach Network!",
       html: getCoachApprovalEmail(coach.name, isTrialMode(), trialEndDate),
     });
 
@@ -1529,7 +1529,7 @@ app.post("/api/webhook", async (c) => {
     const body = Buffer.from(rawBody);
     const signature = c.req.header("stripe-signature");
 
-    console.log("🔐 Verifying webhook signature...");
+    console.log("Verifying webhook signature...");
     console.log("Body length:", body.length, "bytes");
     console.log("Signature present:", !!signature);
     console.log("Webhook secret configured:", !!env.STRIPE_WEBHOOK_SECRET);
@@ -1543,9 +1543,9 @@ app.post("/api/webhook", async (c) => {
         env.STRIPE_WEBHOOK_SECRET
       );
       console.log("✅ Webhook signature verified successfully");
-      console.log("📨 Event type:", event.type);
+      console.log("Event type:", event.type);
     } catch (err) {
-      console.error("⚠️ Webhook signature verification failed:", err.message);
+      console.error("Webhook signature verification failed:", err.message);
       console.error("Full error:", err);
       return c.json({ error: "Webhook signature verification failed" }, 400);
     }
@@ -1555,14 +1555,14 @@ app.post("/api/webhook", async (c) => {
       const paymentIntent = event.data.object;
       const metadata = paymentIntent.metadata || {};
 
-      console.log("💰 Payment Intent Succeeded");
+      console.log("Payment Intent Succeeded");
       console.log("Payment ID:", paymentIntent.id);
       console.log("Amount:", paymentIntent.amount, paymentIntent.currency);
       console.log("Metadata:", JSON.stringify(metadata));
 
       // Check if this is a subscription payment (has type=subscription in metadata)
       if (metadata.type === "subscription" && metadata.coachId) {
-        console.log("🎯 Processing SUBSCRIPTION payment via payment_intent");
+        console.log("Processing SUBSCRIPTION payment via payment_intent");
         console.log("Coach ID:", metadata.coachId);
 
         const now = new Date();
@@ -1571,7 +1571,7 @@ app.post("/api/webhook", async (c) => {
 
         try {
           // Log payment intent data for debugging
-          console.log("📋 Payment Intent Data:", {
+          console.log("Payment Intent Data:", {
             customer: paymentIntent.customer,
             id: paymentIntent.id,
             amount: paymentIntent.amount,
@@ -1631,7 +1631,7 @@ app.post("/api/webhook", async (c) => {
                 <body>
                   <div class="container">
                     <div class="header">
-                      <h1>🎉 Subscription Activated!</h1>
+                      <h1>Subscription Activated!</h1>
                     </div>
                     <div class="content">
                       <h2>Welcome ${coach.name}!</h2>
@@ -1774,7 +1774,7 @@ app.post("/api/webhook", async (c) => {
         subscriptionEnd.setFullYear(subscriptionEnd.getFullYear() + 1);
 
         // Log session data for debugging
-        console.log("📋 Checkout Session Data:", {
+        console.log("Checkout Session Data:", {
           customer: session.customer,
           subscription: session.subscription,
           payment_intent: session.payment_intent,
@@ -1838,7 +1838,7 @@ app.post("/api/webhook", async (c) => {
               <body>
                 <div class="container">
                   <div class="header">
-                    <h1>🎉 Subscription Activated!</h1>
+                    <h1>Subscription Activated!</h1>
                   </div>
                   <div class="content">
                     <h2>Welcome ${coach.name}!</h2>
@@ -1934,21 +1934,21 @@ app.post("/api/webhook", async (c) => {
 
         console.log("✅ Coach Stripe status updated");
       } else {
-        console.log("⚠️ No coach found with Stripe account:", account.id);
+        console.log("No coach found with Stripe account:", account.id);
       }
     }
 
     // Handle new subscription creation
     if (event.type === "customer.subscription.created") {
-      console.log("🔔 Webhook: customer.subscription.created");
+      console.log("Webhook: customer.subscription.created");
 
       const subscription = event.data.object;
       const customerId = subscription.customer;
       const subscriptionId = subscription.id;
       const currentPeriodEnd = new Date(subscription.current_period_end * 1000);
 
-      console.log(`📅 New subscription created: ${subscriptionId}`);
-      console.log(`📅 Current period ends: ${currentPeriodEnd.toISOString()}`);
+      console.log(`New subscription created: ${subscriptionId}`);
+      console.log(`Current period ends: ${currentPeriodEnd.toISOString()}`);
 
       // Find coach by Stripe customer ID
       const coachQuery = await coachFirestoreRequest(env, "POST", ":runQuery", {
@@ -2014,7 +2014,7 @@ app.post("/api/webhook", async (c) => {
           <body>
             <div class="container">
               <div class="header">
-                <h1>🎉 Subscription Activated!</h1>
+                <h1>Subscription Activated!</h1>
               </div>
               <div class="content">
                 <h2>Welcome ${coachData.name}!</h2>
@@ -2053,7 +2053,7 @@ app.post("/api/webhook", async (c) => {
           html,
         });
 
-        console.log(`📧 Activation email sent to ${coachData.email}`);
+        console.log(`Activation email sent to ${coachData.email}`);
       } catch (emailError) {
         console.error("❌ Failed to send activation email:", emailError);
       }
@@ -2061,7 +2061,7 @@ app.post("/api/webhook", async (c) => {
 
     // Handle subscription expiration/deletion
     if (event.type === "customer.subscription.deleted") {
-      console.log("🔔 Webhook: customer.subscription.deleted");
+      console.log("Webhook: customer.subscription.deleted");
 
       const subscription = event.data.object;
       const customerId = subscription.customer;
@@ -2090,7 +2090,7 @@ app.post("/api/webhook", async (c) => {
       const coachId = coachDoc.name.split("/").pop();
       const coachData = firestoreToObject(coachDoc.fields);
 
-      console.log(`⚠️ Subscription expired for coach: ${coachData.email}`);
+      console.log(`Subscription expired for coach: ${coachData.email}`);
 
       // Update coach document to mark subscription as expired
       await coachFirestoreRequest(
@@ -2119,7 +2119,7 @@ app.post("/api/webhook", async (c) => {
           html,
         });
 
-        console.log(`📧 Expiration email sent to ${coachData.email}`);
+        console.log(`Expiration email sent to ${coachData.email}`);
       } catch (emailError) {
         console.error("❌ Failed to send expiration email:", emailError);
       }
@@ -2127,7 +2127,7 @@ app.post("/api/webhook", async (c) => {
 
     // Handle 7-day pre-renewal reminder
     if (event.type === "invoice.upcoming") {
-      console.log("🔔 Webhook: invoice.upcoming (7-day renewal reminder)");
+      console.log("Webhook: invoice.upcoming (7-day renewal reminder)");
 
       const invoice = event.data.object;
       const customerId = invoice.customer;
@@ -2157,7 +2157,7 @@ app.post("/api/webhook", async (c) => {
       const coachDoc = coachQuery[0].document;
       const coachData = firestoreToObject(coachDoc.fields);
 
-      console.log(`📅 Sending 7-day renewal reminder to: ${coachData.email}`);
+      console.log(`Sending 7-day renewal reminder to: ${coachData.email}`);
 
       // Send pre-expiration reminder email
       try {
@@ -2173,7 +2173,7 @@ app.post("/api/webhook", async (c) => {
           html,
         });
 
-        console.log(`📧 7-day reminder email sent to ${coachData.email}`);
+        console.log(`7-day reminder email sent to ${coachData.email}`);
       } catch (emailError) {
         console.error("❌ Failed to send reminder email:", emailError);
       }
@@ -2181,13 +2181,13 @@ app.post("/api/webhook", async (c) => {
 
     // Handle subscription renewal payment success
     if (event.type === "invoice.payment_succeeded") {
-      console.log("💰 Webhook: invoice.payment_succeeded");
+      console.log("Webhook: invoice.payment_succeeded");
 
       const invoice = event.data.object;
 
       // Check if this is a subscription renewal (not initial payment)
       if (invoice.billing_reason !== "subscription_cycle") {
-        console.log("ℹ️ Not a subscription renewal, skipping");
+        console.log("Not a subscription renewal, skipping");
         return c.json({ received: true });
       }
 
@@ -2255,7 +2255,7 @@ app.post("/api/webhook", async (c) => {
           html,
         });
 
-        console.log(`📧 Renewal confirmation email sent to ${coachData.email}`);
+        console.log(`Renewal confirmation email sent to ${coachData.email}`);
       } catch (emailError) {
         console.error("❌ Failed to send renewal email:", emailError);
       }
@@ -2283,7 +2283,7 @@ import {
 } from "./strava.js";
 
 // ============================================================================
-// 🚀 KV CACHING HELPERS - Reduces Firestore reads by 95%
+// KV CACHING HELPERS - Reduces Firestore reads by 95%
 // ============================================================================
 
 /**
@@ -2298,13 +2298,13 @@ async function getCachedStravaConnection(env, userId) {
     // Try to get from cache first
     const cached = await env.STRAVA_CACHE?.get(cacheKey, { type: 'json' });
     if (cached && cached.expiresAt > Date.now()) {
-      console.log(`⚡ [KV Cache] Hit for connection: ${userId}`);
+      console.log(`[KV Cache] Hit for connection: ${userId}`);
       return cached;
     }
 
-    console.log(`📡 [KV Cache] Miss for connection: ${userId}, fetching from Firestore...`);
+    console.log(`[KV Cache] Miss for connection: ${userId}, fetching from Firestore...`);
   } catch (error) {
-    console.warn(`⚠️ [KV Cache] Error reading cache:`, error.message);
+    console.warn(`[KV Cache] Error reading cache:`, error.message);
   }
 
   // Cache miss or expired - fetch from Firestore
@@ -2320,7 +2320,7 @@ async function getCachedStravaConnection(env, userId) {
       );
       console.log(`✅ [KV Cache] Stored connection: ${userId}`);
     } catch (error) {
-      console.warn(`⚠️ [KV Cache] Error storing cache:`, error.message);
+      console.warn(`[KV Cache] Error storing cache:`, error.message);
     }
   }
 
@@ -2334,9 +2334,9 @@ async function invalidateConnectionCache(env, userId) {
   const cacheKey = `strava_conn_${userId}`;
   try {
     await env.STRAVA_CACHE?.delete(cacheKey);
-    console.log(`🗑️ [KV Cache] Invalidated connection: ${userId}`);
+    console.log(`[KV Cache] Invalidated connection: ${userId}`);
   } catch (error) {
-    console.warn(`⚠️ [KV Cache] Error invalidating cache:`, error.message);
+    console.warn(`[KV Cache] Error invalidating cache:`, error.message);
   }
 }
 
@@ -2350,12 +2350,12 @@ async function getCachedSyncResult(env, userId, weekStart, weekEnd) {
   try {
     const cached = await env.STRAVA_CACHE?.get(cacheKey, { type: 'json' });
     if (cached) {
-      console.log(`⚡ [KV Cache] Hit for sync: ${cacheKey}`);
+      console.log(`[KV Cache] Hit for sync: ${cacheKey}`);
       return cached;
     }
-    console.log(`📡 [KV Cache] Miss for sync: ${cacheKey}`);
+    console.log(`[KV Cache] Miss for sync: ${cacheKey}`);
   } catch (error) {
-    console.warn(`⚠️ [KV Cache] Error reading sync cache:`, error.message);
+    console.warn(`[KV Cache] Error reading sync cache:`, error.message);
   }
 
   return null;
@@ -2375,7 +2375,7 @@ async function cacheSyncResult(env, userId, weekStart, weekEnd, activities) {
     );
     console.log(`✅ [KV Cache] Stored sync result: ${cacheKey} (${activities.length} activities)`);
   } catch (error) {
-    console.warn(`⚠️ [KV Cache] Error storing sync cache:`, error.message);
+    console.warn(`[KV Cache] Error storing sync cache:`, error.message);
   }
 }
 
@@ -2388,7 +2388,7 @@ async function checkInFlightRequest(env, requestKey) {
     const inFlight = await env.STRAVA_CACHE?.get(`inflight_${requestKey}`);
     return inFlight !== null;
   } catch (error) {
-    console.warn(`⚠️ [KV Cache] Error checking in-flight:`, error.message);
+    console.warn(`[KV Cache] Error checking in-flight:`, error.message);
     return false;
   }
 }
@@ -2396,10 +2396,10 @@ async function checkInFlightRequest(env, requestKey) {
 async function markInFlightRequest(env, requestKey) {
   try {
     await env.STRAVA_CACHE?.put(`inflight_${requestKey}`, 'processing', {
-      expirationTtl: 300 // ✨ FIX: Minimum is 60s, using 5 minutes for in-flight status
+      expirationTtl: 300 // FIX: Minimum is 60s, using 5 minutes for in-flight status
     });
   } catch (error) {
-    console.warn(`⚠️ [KV Cache] Error marking in-flight:`, error.message);
+    console.warn(`[KV Cache] Error marking in-flight:`, error.message);
   }
 }
 
@@ -2407,12 +2407,12 @@ async function clearInFlightRequest(env, requestKey) {
   try {
     await env.STRAVA_CACHE?.delete(`inflight_${requestKey}`);
   } catch (error) {
-    console.warn(`⚠️ [KV Cache] Error clearing in-flight:`, error.message);
+    console.warn(`[KV Cache] Error clearing in-flight:`, error.message);
   }
 }
 
 // ============================================================================
-// 🎯 ACTIVITY MATCHING HELPERS - Match Strava activities to planned workouts
+// ACTIVITY MATCHING HELPERS - Match Strava activities to planned workouts
 // ============================================================================
 
 /**
@@ -2421,7 +2421,7 @@ async function clearInFlightRequest(env, requestKey) {
  */
 async function matchActivityToWorkout(planId, date, distance, env) {
   try {
-    console.log(`🔍 [matchActivityToWorkout] Matching activity on ${date} (${distance.toFixed(2)}mi) to plan ${planId}`);
+    console.log(`[matchActivityToWorkout] Matching activity on ${date} (${distance.toFixed(2)}mi) to plan ${planId}`);
 
     // Get the training plan from Firestore
     const planDoc = await firestoreMainRequest(
@@ -2463,14 +2463,14 @@ async function matchActivityToWorkout(planId, date, distance, env) {
     }
 
     if (!matchedWeek) {
-      console.log(`⚠️ [matchActivityToWorkout] No week found for date ${date}`);
+      console.log(`[matchActivityToWorkout] No week found for date ${date}`);
       return {
         matched: false,
         reason: 'Activity date outside plan range'
       };
     }
 
-    console.log(`📅 [matchActivityToWorkout] Found week ${matchedWeek.weekNumber}`);
+    console.log(`[matchActivityToWorkout] Found week ${matchedWeek.weekNumber}`);
 
     // Find the day matching the activity date
     let matchedDay = null;
@@ -2486,7 +2486,7 @@ async function matchActivityToWorkout(planId, date, distance, env) {
     }
 
     if (!matchedDay || !matchedDay.workout || matchedDay.workout.type === 'Rest') {
-      console.log(`⚠️ [matchActivityToWorkout] No workout or rest day on ${date}`);
+      console.log(`[matchActivityToWorkout] No workout or rest day on ${date}`);
       return {
         matched: false,
         reason: 'No workout planned for this date'
@@ -2537,7 +2537,7 @@ async function matchActivityToWorkout(planId, date, distance, env) {
       };
     }
 
-    console.log(`⚠️ [matchActivityToWorkout] Distance mismatch: ${distance.toFixed(2)}mi vs ${plannedDistance}mi (diff: ${distanceDiff.toFixed(2)}mi, tolerance: ${tolerance.toFixed(2)}mi)`);
+    console.log(`[matchActivityToWorkout] Distance mismatch: ${distance.toFixed(2)}mi vs ${plannedDistance}mi (diff: ${distanceDiff.toFixed(2)}mi, tolerance: ${tolerance.toFixed(2)}mi)`);
 
     return {
       matched: false,
@@ -2559,7 +2559,7 @@ async function matchActivityToWorkout(planId, date, distance, env) {
  */
 async function updateWorkoutCompletion(planId, weekIndex, dayIndex, actualData, status, env) {
   try {
-    console.log(`💾 [updateWorkoutCompletion] Updating plan ${planId}, week ${weekIndex}, day ${dayIndex}`);
+    console.log(`[updateWorkoutCompletion] Updating plan ${planId}, week ${weekIndex}, day ${dayIndex}`);
 
     // Get the current plan
     const planDoc = await firestoreMainRequest(
@@ -2634,7 +2634,7 @@ async function updateWorkoutCompletion(planId, weekIndex, dayIndex, actualData, 
       return sum;
     }, 0);
 
-    console.log(`📊 [updateWorkoutCompletion] Week ${week.weekNumber} total: ${week.totalMiles.toFixed(2)}mi`);
+    console.log(`[updateWorkoutCompletion] Week ${week.weekNumber} total: ${week.totalMiles.toFixed(2)}mi`);
 
     // Save back to Firestore
     const updateData = objectToFirestore(plan);
@@ -2889,25 +2889,25 @@ app.post("/api/strava/sync", async (c) => {
       return c.json({ error: "weekStart and weekEnd required" }, 400);
     }
 
-    console.log(`📡 [Strava Sync] Request: ${userId} (${weekStart} to ${weekEnd})`);
+    console.log(`[Strava Sync] Request: ${userId} (${weekStart} to ${weekEnd})`);
 
     // ✅ Check cache first - Reduces Firestore reads by 95%
     // Skip cache if bypassCache flag is set (useful for testing or manual refresh)
     if (!bypassCache) {
       const cached = await getCachedSyncResult(env, userId, weekStart, weekEnd);
       if (cached) {
-        console.log(`⚡ [Strava Sync] Returning cached result (${cached.activities.length} activities)`);
+        console.log(`[Strava Sync] Returning cached result (${cached.activities.length} activities)`);
         return c.json(cached);
       }
     } else {
-      console.log(`🔄 [Strava Sync] Cache bypassed - fetching fresh data`);
+      console.log(`[Strava Sync] Cache bypassed - fetching fresh data`);
     }
 
     // ✅ Prevent duplicate in-flight requests
     requestKey = `${userId}_${weekStart}_${weekEnd}`;
     const isInFlight = await checkInFlightRequest(env, requestKey);
     if (isInFlight) {
-      console.log(`⏳ [Strava Sync] Request already in progress, returning 202`);
+      console.log(`[Strava Sync] Request already in progress, returning 202`);
       return c.json({
         message: "Sync already in progress, please retry in a moment",
         activities: []
@@ -2923,7 +2923,7 @@ app.post("/api/strava/sync", async (c) => {
       await rateLimiter.checkLimit();
 
       // ✅ Get connection from cache (or Firestore)
-      console.log(`📡 [Strava Sync] Fetching connection...`);
+      console.log(`[Strava Sync] Fetching connection...`);
       const connection = await getCachedStravaConnection(env, userId);
 
       if (!connection) {
@@ -2931,7 +2931,7 @@ app.post("/api/strava/sync", async (c) => {
       }
 
       // Fetch activities from Strava API
-      console.log(`📡 [Strava Sync] Fetching activities from Strava...`);
+      console.log(`[Strava Sync] Fetching activities from Strava...`);
       const activities = await fetchStravaActivities(
         connection.accessToken,
         weekStart,
@@ -2951,7 +2951,7 @@ app.post("/api/strava/sync", async (c) => {
         objectToFirestore({
           lastSyncAt: new Date().toISOString(),
         })
-      ).catch(err => console.warn("⚠️ Failed to update lastSyncAt:", err.message));
+      ).catch(err => console.warn("Failed to update lastSyncAt:", err.message));
 
       return c.json({ activities });
     } finally {
@@ -2983,7 +2983,7 @@ app.post("/api/strava/match-activity", async (c) => {
       return c.json({ error: "Missing required fields" }, 400);
     }
 
-    console.log(`🔍 [Match Activity] Activity ${activity.id} for plan ${planId}`);
+    console.log(`[Match Activity] Activity ${activity.id} for plan ${planId}`);
 
     // Match activity to workout
     const matchResult = await matchActivityToWorkout(
@@ -3023,7 +3023,7 @@ app.post("/api/strava/match-activity", async (c) => {
         matchQuality: matchResult.matchQuality
       });
     } else {
-      console.log(`⚠️ [Match Activity] Activity ${activity.id} not matched: ${matchResult.reason}`);
+      console.log(`[Match Activity] Activity ${activity.id} not matched: ${matchResult.reason}`);
 
       return c.json({
         matched: false,
@@ -3065,14 +3065,14 @@ app.get("/api/strava/status", async (c) => {
       return c.json({ error: "userId required" }, 400);
     }
 
-    console.log(`📡 [Strava Status] Checking connection for: ${userId}`);
+    console.log(`[Strava Status] Checking connection for: ${userId}`);
 
     try {
       // ✅ Use cached connection (reduces Firestore reads)
       const connection = await getCachedStravaConnection(env, userId);
 
       if (!connection) {
-        console.log(`🚫 [Strava Status] No connection found for: ${userId}`);
+        console.log(`[Strava Status] No connection found for: ${userId}`);
         return c.json({ connected: false });
       }
 
@@ -3084,7 +3084,7 @@ app.get("/api/strava/status", async (c) => {
         lastSync: connection.lastSyncAt,
       });
     } catch (error) {
-      console.log(`🚫 [Strava Status] Connection check failed: ${error.message}`);
+      console.log(`[Strava Status] Connection check failed: ${error.message}`);
       return c.json({ connected: false });
     }
   } catch (error) {
@@ -3108,7 +3108,7 @@ app.get("/api/strava/activity/:activityId/streams", async (c) => {
       return c.json({ error: "activityId required" }, 400);
     }
 
-    console.log(`📡 [Strava Streams] Fetching streams for activity: ${activityId} (user: ${userId})`);
+    console.log(`[Strava Streams] Fetching streams for activity: ${activityId} (user: ${userId})`);
 
     // ✅ Check Firestore cache first (streams don't change once uploaded)
     const cacheKey = `${userId}_${activityId}`;
@@ -3121,7 +3121,7 @@ app.get("/api/strava/activity/:activityId/streams", async (c) => {
 
       if (cached && cached.fields) {
         const cachedData = firestoreToObject(cached);
-        console.log(`⚡ [Strava Streams] Returning cached stream (${cachedData.hrDataLength} data points)`);
+        console.log(`[Strava Streams] Returning cached stream (${cachedData.hrDataLength} data points)`);
 
         // Parse JSON strings back to arrays
         return c.json({
@@ -3140,7 +3140,7 @@ app.get("/api/strava/activity/:activityId/streams", async (c) => {
       }
     } catch (cacheError) {
       // Cache miss is not an error - continue to fetch from Strava
-      console.log(`📦 [Strava Streams] Cache miss for activity ${activityId}`);
+      console.log(`[Strava Streams] Cache miss for activity ${activityId}`);
     }
 
     // ✅ Fetch from Strava if not cached
@@ -3148,7 +3148,7 @@ app.get("/api/strava/activity/:activityId/streams", async (c) => {
     const streams = await fetchActivityStreams(connection.accessToken, activityId);
 
     if (!streams) {
-      console.log(`🚫 [Strava Streams] No stream data for activity ${activityId}`);
+      console.log(`[Strava Streams] No stream data for activity ${activityId}`);
       return c.json({ error: "No heart rate data available for this activity" }, 404);
     }
 
@@ -3168,10 +3168,10 @@ app.get("/api/strava/activity/:activityId/streams", async (c) => {
         objectToFirestore(cacheData)
       );
 
-      console.log(`💾 [Strava Streams] Cached stream data (${streams.heartrate.data.length} points)`);
+      console.log(`[Strava Streams] Cached stream data (${streams.heartrate.data.length} points)`);
     } catch (cacheError) {
       // Cache write failure is not critical - log and continue
-      console.warn(`⚠️ [Strava Streams] Failed to cache: ${cacheError.message}`);
+      console.warn(`[Strava Streams] Failed to cache: ${cacheError.message}`);
     }
 
     return c.json({
@@ -3219,7 +3219,7 @@ app.get("/api/recommendations/daily", async (c) => {
     const planId = c.req.query("planId");
     const maxHR = c.req.query("maxHR");
 
-    console.log(`🤖 [Daily Recommendation] Request for userId=${userId}, date=${date}, planId=${planId}`);
+    console.log(`[Daily Recommendation] Request for userId=${userId}, date=${date}, planId=${planId}`);
 
     if (!userId || !date || !planId) {
       return c.json({ error: "userId, date, and planId are required" }, 400);
@@ -3232,13 +3232,13 @@ app.get("/api/recommendations/daily", async (c) => {
     }
 
     // Fetch recent Strava activities (last 30 days)
-    console.log(`  📊 Fetching recent activities for user ${userId}...`);
+    console.log(`  Fetching recent activities for user ${userId}...`);
     const activities = await fetchRecentStravaActivities(env, userId, 30);
     console.log(`  ✅ Found ${activities.length} recent activities`);
 
     // Calculate training load using TRIMP and EWMA
     const trainingLoad = await calculateTrainingLoadMetrics(activities, maxHR ? parseInt(maxHR) : undefined);
-    console.log(`  📈 Training Load - ATL: ${trainingLoad.acute.toFixed(1)}, CTL: ${trainingLoad.chronic.toFixed(1)}, TSB: ${trainingLoad.tsb.toFixed(1)}`);
+    console.log(`  Training Load - ATL: ${trainingLoad.acute.toFixed(1)}, CTL: ${trainingLoad.chronic.toFixed(1)}, TSB: ${trainingLoad.tsb.toFixed(1)}`);
 
     // Generate daily recommendation
     const recommendation = await generateDailyRecommendation(
@@ -3308,7 +3308,7 @@ app.post("/api/recommendations/:id/accept", async (c) => {
         }
       );
 
-      console.log(`  💾 Recommendation ${recommendationId} marked as accepted`);
+      console.log(`  Recommendation ${recommendationId} marked as accepted`);
 
       // TODO: Apply recommendation to training plan
       // This would update the specific day's workout in the plan
@@ -3337,7 +3337,7 @@ app.post("/api/recommendations/:id/accept", async (c) => {
           }
         );
 
-        console.log(`  💾 Recommendation ${recommendationId} created and accepted`);
+        console.log(`  Recommendation ${recommendationId} created and accepted`);
 
         return c.json({
           success: true,
@@ -3363,7 +3363,7 @@ async function fetchRecentStravaActivities(env, userId, days = 30) {
     const connection = await getCachedStravaConnection(env, userId);
 
     if (!connection) {
-      console.log(`  ⚠️ No Strava connection for user ${userId}`);
+      console.log(`  No Strava connection for user ${userId}`);
       return [];
     }
 
@@ -3381,7 +3381,7 @@ async function fetchRecentStravaActivities(env, userId, days = 30) {
     );
 
     if (!response.ok) {
-      console.log(`  ⚠️ Strava API error: ${response.status}`);
+      console.log(`  Strava API error: ${response.status}`);
       return [];
     }
 
@@ -3749,7 +3749,7 @@ app.get("/api/admin/backfill-customer-ids", async (c) => {
     const env = c.env;
     stripe = new Stripe(env.STRIPE_SECRET_KEY);
 
-    console.log("🔧 Starting customer ID backfill...");
+    console.log("Starting customer ID backfill...");
 
     // Get all coaches with paid subscriptions
     const coachesQuery = await coachFirestoreRequest(env, "POST", ":runQuery", {
@@ -3842,7 +3842,7 @@ app.get("/api/admin/backfill-customer-ids", async (c) => {
           });
         } else {
           console.log(
-            `⚠️ Could not find customer ID for ${coach.data.email}`
+            `Could not find customer ID for ${coach.data.email}`
           );
           results.push({
             email: coach.data.email,
@@ -3872,7 +3872,7 @@ app.get("/api/admin/backfill-customer-ids", async (c) => {
       errors: results.filter((r) => r.status === "error").length,
     };
 
-    console.log("📊 Backfill Summary:", summary);
+    console.log("Backfill Summary:", summary);
 
     return c.json({
       success: true,

@@ -38,7 +38,7 @@ set `WORKER_URL` as an environment variable on your Cloudflare Pages project so
 RunPlan uses **two Firebase projects**: a main one for runners' plans and
 Strava data, and a separate one for coach accounts.
 
-> ⚠️ **Admin endpoints are not protected.** The Worker's `/api/admin/*` routes
+> **Admin endpoints are not protected.** The Worker's `/api/admin/*` routes
 > don't check who is calling, and the `/admin` page uses a client-side password
 > only. Add real server-side authentication before running this publicly.
 

@@ -91,9 +91,9 @@ export async function createPendingTestCoaches() {
 
   console.log("\n✅ All pending test coaches created!");
   console.log(
-    "📍 Go to Admin Panel → Login → You should see 3 pending coaches"
+    "Go to Admin Panel → Login → You should see 3 pending coaches"
   );
-  console.log("🔑 Admin password: the VITE_ADMIN_PASSWORD value in .env.local\n");
+  console.log("Admin password: the VITE_ADMIN_PASSWORD value in .env.local\n");
 }
 
 // Note: This function is now called from the UI (SeedPage component)

@@ -30,12 +30,12 @@ if ! command -v wrangler &> /dev/null; then
     exit 1
 fi
 
-echo -e "${YELLOW}⚠️  WARNING: This will update production secrets${NC}"
+echo -e "${YELLOW} WARNING: This will update production secrets${NC}"
 echo -e "${YELLOW}Make sure .dev.vars contains PRODUCTION values, not development values${NC}"
 echo ""
 
 # Show secrets that will be updated (without values)
-echo -e "${BLUE}📝 Secrets in .dev.vars:${NC}"
+echo -e "${BLUE}Secrets in .dev.vars:${NC}"
 grep -v '^#' .dev.vars | grep -v '^$' | cut -d'=' -f1 | while read key; do
     echo -e "   ${GREEN}✓${NC} $key"
 done
@@ -49,7 +49,7 @@ if [[ ! $REPLY =~ ^[Yy]$ ]]; then
 fi
 
 echo ""
-echo -e "${BLUE}🔐 Updating secrets...${NC}"
+echo -e "${BLUE}Updating secrets...${NC}"
 echo ""
 
 # Update each secret
@@ -74,7 +74,7 @@ done < .dev.vars
 echo ""
 echo -e "${GREEN}✅ Secrets update complete${NC}"
 echo ""
-echo -e "${BLUE}🔍 Next Steps:${NC}"
+echo -e "${BLUE}Next Steps:${NC}"
 echo -e "   1. Deploy worker: ${YELLOW}./deploy.sh${NC}"
 echo -e "   2. Test API endpoints"
 echo ""

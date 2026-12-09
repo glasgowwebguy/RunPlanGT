@@ -27,7 +27,7 @@ export default function ReviewsTab({ coachData, onRefresh }: ReviewsTabProps) {
 
   const loadReviews = async () => {
     try {
-      console.log("🔍 Loading reviews for coach:", coachData.id);
+      console.log("Loading reviews for coach:", coachData.id);
 
       const response = await fetch(
         getApiUrl(`/api/coach/reviews?coachId=${coachData.id}`)
@@ -44,12 +44,12 @@ export default function ReviewsTab({ coachData, onRefresh }: ReviewsTabProps) {
 
       const data = await response.json();
       console.log("✅ Reviews fetched from API:", data);
-      console.log("📈 Total reviews:", data.length);
+      console.log("Total reviews:", data.length);
 
       if (data.length > 0) {
-        console.log("📝 First review:", data[0]);
-        console.log("🔑 First review coachId:", data[0].coachId);
-        console.log("🎯 Status:", data[0].status);
+        console.log("First review:", data[0]);
+        console.log("First review coachId:", data[0].coachId);
+        console.log("Status:", data[0].status);
       }
 
       setReviews(data);

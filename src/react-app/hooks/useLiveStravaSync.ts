@@ -16,7 +16,7 @@ export function useLiveStravaSync(
       return trainingPlan;
     }
 
-    console.log(`🔄 Live syncing ${stravaActivities.length} Strava activities to all weeks...`);
+    console.log(`Live syncing ${stravaActivities.length} Strava activities to all weeks...`);
 
     // Sync each week with matching Strava activities
     const syncedWeeks = trainingPlan.weeks.map((week) => syncWeekWithStrava(week, stravaActivities));
@@ -37,7 +37,7 @@ function syncWeekWithStrava(week: WeekType, stravaActivities: StravaActivity[]):
   // Match Strava activities to this week's workouts
   const { matchedWorkouts } = matchStravaActivitiesToWeek(week, stravaActivities);
 
-  // ✨ FIX: Only update weeks that have COMPLETED activities
+  // FIX: Only update weeks that have COMPLETED activities
   // Don't set distance to 0 for missed workouts unless there's at least one completed activity in the week
   const hasCompletedActivities = matchedWorkouts.some(mw => mw.status === "completed");
 
@@ -113,7 +113,7 @@ function syncWeekWithStrava(week: WeekType, stravaActivities: StravaActivity[]):
   });
 
   // Recalculate total miles based on actual data
-  // ✨ FIX: Include bonus activities on rest days
+  // FIX: Include bonus activities on rest days
   const totalMiles = updatedDays.reduce((sum, day) => {
     if (day.workout && day.workout.type !== "Rest") {
       return sum + (day.workout.distance || 0);
@@ -139,7 +139,7 @@ function syncWeekWithStrava(week: WeekType, stravaActivities: StravaActivity[]):
     totalMiles: Math.round(totalWithBonus * 100) / 100,
   };
 
-  console.log(`  📊 Week ${week.weekNumber} total: ${week.totalMiles}mi → ${syncedWeek.totalMiles}mi (planned: ${totalMiles.toFixed(2)}mi + bonus: ${bonusMiles.toFixed(2)}mi)`);
+  console.log(`  Week ${week.weekNumber} total: ${week.totalMiles}mi → ${syncedWeek.totalMiles}mi (planned: ${totalMiles.toFixed(2)}mi + bonus: ${bonusMiles.toFixed(2)}mi)`);
 
   return syncedWeek;
 }

@@ -1,12 +1,12 @@
 # Training Load Analysis - Complete Guide
 
-## 📊 Overview
+## Overview
 
 Training Load Analysis helps you understand your training stress, fatigue, and injury risk using scientifically-validated metrics. This system analyzes your recent and long-term training to provide actionable recommendations for optimal performance and injury prevention.
 
 ---
 
-## 🎯 The Four Key Metrics
+## The Four Key Metrics
 
 ### 1. **ATL - Acute Training Load** (7-Day Average)
 
@@ -32,8 +32,8 @@ TRIMP (TRaining IMPulse) = Zone-based calculation
 | 0-50 | Low | Light training week - easy recovery |
 | 50-100 | Moderate | Normal training load |
 | 100-150 | High | Heavy training week - building fitness |
-| 150-200 | Very High | **⚠️ Warning** - approaching overtraining |
-| 200+ | Extreme | **🚨 Danger** - high injury risk |
+| 150-200 | Very High | **Warning** - approaching overtraining |
+| 200+ | Extreme | **Danger** - high injury risk |
 
 **Your Current Reading:**
 ```
@@ -96,20 +96,20 @@ Example:
 
 | TSB Value | Status | Interpretation | Action Required |
 |-----------|--------|----------------|-----------------|
-| +20 to +30 | Very Fresh | Fully recovered, race-ready | 🏁 **Perfect for racing** |
+| +20 to +30 | Very Fresh | Fully recovered, race-ready | **Perfect for racing** |
 | +10 to +20 | Fresh | Well-rested, ready for hard workouts | ✅ Good for key workouts |
 | +5 to +10 | Slightly Fresh | Ready to train normally | ✅ Continue as planned |
 | -10 to +5 | Balanced | Normal training state | ✅ Ideal for building |
-| -10 to -20 | Fatigued | Accumulating tiredness | ⚠️ Monitor closely |
-| -20 to -30 | Very Fatigued | Significant fatigue buildup | ⚠️ Recovery week needed |
-| -30 to -50 | Severely Fatigued | **Overreaching** - high risk | 🚨 **Immediate rest required** |
-| -50 or lower | **Danger Zone** | **Overtraining** - injury imminent | 🚨 **STOP - Full recovery** |
+| -10 to -20 | Fatigued | Accumulating tiredness | Monitor closely |
+| -20 to -30 | Very Fatigued | Significant fatigue buildup | Recovery week needed |
+| -30 to -50 | Severely Fatigued | **Overreaching** - high risk | **Immediate rest required** |
+| -50 or lower | **Danger Zone** | **Overtraining** - injury imminent | **STOP - Full recovery** |
 
 **Your Current Reading:**
 ```
 TSB: -66.0 (Overreached - Danger Zone)
 ```
-🚨 **CRITICAL**: You are severely fatigued. Your recent training load (ATL: 110.3) far exceeds your fitness base (CTL: 44.3).
+ **CRITICAL**: You are severely fatigued. Your recent training load (ATL: 110.3) far exceeds your fitness base (CTL: 44.3).
 
 **What This Means:**
 - Your 7-day training was **2.5x harder** than your fitness supports
@@ -147,19 +147,19 @@ Example:
 
 | ACWR Range | Risk Level | Interpretation | What To Do |
 |------------|------------|----------------|------------|
-| 0.0 - 0.5 | Very Low Risk | **Detraining** - losing fitness | ⬆️ Increase training gradually |
-| 0.5 - 0.8 | Low Risk | **Under-training** - room to grow | ⬆️ Can safely increase 5-10% |
+| 0.0 - 0.5 | Very Low Risk | **Detraining** - losing fitness | Increase training gradually |
+| 0.5 - 0.8 | Low Risk | **Under-training** - room to grow | Can safely increase 5-10% |
 | **0.8 - 1.3** | **Sweet Spot** | ✅ **Optimal** - building safely | ✅ Continue current plan |
-| 1.3 - 1.5 | Moderate Risk | ⚠️ **Caution** - pushing hard | ⚠️ Monitor for warning signs |
-| 1.5 - 2.0 | High Risk | 🚨 **Dangerous** - 2-4x injury risk | 🚨 Reduce volume 20-30% |
-| 2.0+ | **Very High Risk** | 🚨 **Critical** - 5-8x injury risk | 🚨 **Stop - Recovery week** |
+| 1.3 - 1.5 | Moderate Risk | **Caution** - pushing hard | Monitor for warning signs |
+| 1.5 - 2.0 | High Risk | **Dangerous** - 2-4x injury risk | Reduce volume 20-30% |
+| 2.0+ | **Very High Risk** | **Critical** - 5-8x injury risk | **Stop - Recovery week** |
 
 **Your Current Reading:**
 ```
 ACWR: 2.49 (Very High Risk - CRITICAL)
 ```
 
-🚨 **DANGER**: Your injury risk is **5-8 times higher** than normal.
+ **DANGER**: Your injury risk is **5-8 times higher** than normal.
 
 **What This Means:**
 - You increased training load **2.5x faster** than your body can adapt
@@ -178,7 +178,7 @@ Research shows ACWR > 1.5 increases injury risk by 2-4x. At 2.49, you're in the 
 
 ---
 
-## 📈 Load Trend Analysis
+## Load Trend Analysis
 
 **Your Current Trend:**
 ```
@@ -196,13 +196,13 @@ Load Trend: INCREASING
 - ✅ **Build-taper cycles**: 3 weeks build → 1 week recovery
 
 **Your Situation:**
-- 🚨 **Too rapid**: Likely jumped 50%+ in one week
-- 🚨 **No recovery**: Haven't taken an easy week recently
-- 🚨 **Fitness gap**: Your CTL (44.3) can't support ATL (110.3)
+- **Too rapid**: Likely jumped 50%+ in one week
+- **No recovery**: Haven't taken an easy week recently
+- **Fitness gap**: Your CTL (44.3) can't support ATL (110.3)
 
 ---
 
-## 🎯 Understanding Your Specific Situation
+## Understanding Your Specific Situation
 
 ### **The Numbers Tell a Story:**
 
@@ -238,7 +238,7 @@ Without immediate intervention:
 
 ---
 
-## 🚨 Immediate Recommendations
+## Immediate Recommendations
 
 Based on your current metrics, here's your action plan:
 
@@ -283,31 +283,31 @@ Based on your current metrics, here's your action plan:
 
 ---
 
-## 📊 How to Monitor Recovery
+## How to Monitor Recovery
 
 ### **Daily Checks:**
 
 **1. Resting Heart Rate (RHR)**
 - ✅ Take every morning before getting out of bed
 - ✅ Normal: Within 5 bpm of baseline
-- 🚨 Elevated 8-10+ bpm = Still fatigued, need more rest
+- Elevated 8-10+ bpm = Still fatigued, need more rest
 
 **2. Perceived Fatigue**
 - ✅ Rate 1-10 each morning
 - ✅ 1-3 = Fresh, ready to train
-- 🚨 7-10 = Still tired, need recovery
+- 7-10 = Still tired, need recovery
 
 **3. Muscle Soreness**
 - ✅ Mild soreness = Normal
-- 🚨 Persistent soreness 3+ days = Overtraining
+- Persistent soreness 3+ days = Overtraining
 
 **4. Mood & Motivation**
 - ✅ Excited to run = Recovery working
-- 🚨 Dreading runs, irritable = Still overtrained
+- Dreading runs, irritable = Still overtrained
 
 **5. Sleep Quality**
 - ✅ Sleeping well, waking refreshed = Good
-- 🚨 Insomnia, waking tired = Overtraining symptom
+- Insomnia, waking tired = Overtraining symptom
 
 ### **Weekly Metrics:**
 
@@ -322,14 +322,14 @@ Monitor your TSB and ACWR weekly:
 
 ---
 
-## 🔬 The Science Behind Training Load
+## The Science Behind Training Load
 
 ### **TRIMP (Training Impulse)**
 
 **What It Measures:**
 The total stress from a single workout, combining duration and intensity.
 
-**✨ NEW (November 2025)**: RunPlan uses a **zone-based TRIMP system** (Lucia TRIMP) that eliminates the need for resting heart rate.
+**NEW (November 2025)**: RunPlan uses a **zone-based TRIMP system** (Lucia TRIMP) that eliminates the need for resting heart rate.
 
 **Zone-Based TRIMP Calculation:**
 ```
@@ -443,7 +443,7 @@ Freshness (TSB)  = Fitness - Fatigue
 
 ---
 
-## 📚 Research & Evidence
+## Research & Evidence
 
 ### **Key Studies:**
 
@@ -489,7 +489,7 @@ Freshness (TSB)  = Fitness - Fatigue
 
 ---
 
-## 🎯 Long-Term Training Strategy
+## Long-Term Training Strategy
 
 ### **Building Fitness Safely:**
 
@@ -529,7 +529,7 @@ This pattern prevents chronic fatigue accumulation.
 
 ---
 
-## ⚠️ Warning Signs of Overtraining
+## Warning Signs of Overtraining
 
 ### **Early Warning Signs (Take Action Now):**
 
@@ -556,23 +556,23 @@ This pattern prevents chronic fatigue accumulation.
 ### **Severe Warning Signs (Stop Training Immediately):**
 
 **Physical:**
-- 🚨 Resting HR elevated 10+ bpm for multiple days
-- 🚨 Chronic fatigue lasting weeks
-- 🚨 Recurring injuries (same spot)
-- 🚨 Unexplained weight loss
-- 🚨 Persistent illness
+- Resting HR elevated 10+ bpm for multiple days
+- Chronic fatigue lasting weeks
+- Recurring injuries (same spot)
+- Unexplained weight loss
+- Persistent illness
 
 **Mental:**
-- 🚨 Depression, burnout
-- 🚨 Insomnia despite fatigue
-- 🚨 Complete loss of enjoyment
-- 🚨 Panic/anxiety attacks
+- Depression, burnout
+- Insomnia despite fatigue
+- Complete loss of enjoyment
+- Panic/anxiety attacks
 
 **Performance:**
-- 🚨 Significant decline (>10%) in race times
-- 🚨 Cannot complete easy runs
-- 🚨 Heart rate won't elevate during hard efforts
-- 🚨 No improvement despite hard training
+- Significant decline (>10%) in race times
+- Cannot complete easy runs
+- Heart rate won't elevate during hard efforts
+- No improvement despite hard training
 
 ### **If You See These:**
 
@@ -594,7 +594,7 @@ This pattern prevents chronic fatigue accumulation.
 
 ---
 
-## 🏃‍♂️ Practical Examples
+## Practical Examples
 
 ### **Example 1: Safe Progression**
 
@@ -626,7 +626,7 @@ This pattern prevents chronic fatigue accumulation.
 | Week | Miles | TRIMP/day (avg) | ATL | CTL | TSB | ACWR | Status |
 |------|-------|-----------------|-----|-----|-----|------|--------|
 | 0 (Before) | 20 | 28 | 35 | 44 | +9 | 0.80 | ✅ Normal |
-| 1 (Big Jump) | 55 | 110 | 110 | 44 | **-66** | **2.49** | 🚨 **DANGER** |
+| 1 (Big Jump) | 55 | 110 | 110 | 44 | **-66** | **2.49** | **DANGER** |
 
 **What Went Wrong:**
 - Miles jumped from 20 → 55 (**+175%**)
@@ -638,8 +638,8 @@ This pattern prevents chronic fatigue accumulation.
 
 | Week | Miles | TRIMP/day (avg) | ATL | CTL | TSB | ACWR | Status |
 |------|-------|-----------------|-----|-----|-----|------|--------|
-| 2 (Recovery) | 25 | 35 | 55 | 44 | -40 | 1.25 | ⚠️ Improving |
-| 3 (Light) | 30 | 42 | 52 | 44 | -25 | 1.18 | ⚠️ Better |
+| 2 (Recovery) | 25 | 35 | 55 | 44 | -40 | 1.25 | Improving |
+| 3 (Light) | 30 | 42 | 52 | 44 | -25 | 1.18 | Better |
 | 4 (Moderate) | 35 | 50 | 50 | 45 | -15 | 1.11 | ✅ Nearly there |
 | 5 (Normal) | 40 | 55 | 52 | 46 | -6 | 1.13 | ✅ Safe to train |
 
@@ -647,7 +647,7 @@ This pattern prevents chronic fatigue accumulation.
 
 ---
 
-## 📱 Daily Monitoring Checklist
+## Daily Monitoring Checklist
 
 ### **Morning Routine (Before Getting Out of Bed):**
 
@@ -704,7 +704,7 @@ Score < 30 → Strongly consider rest day
 
 ---
 
-## 🎓 Frequently Asked Questions
+## Frequently Asked Questions
 
 ### **Q: Why is my TSB so negative?**
 
@@ -745,9 +745,9 @@ Score < 30 → Strongly consider rest day
 
 **A:** Yes, but within limits:
 - **TSB 0 to -10:** Normal training state ✅
-- **TSB -10 to -20:** Heavy training, manageable ⚠️
-- **TSB -20 to -30:** Overreaching, risky 🚨
-- **TSB < -30:** Dangerous, high injury risk 🚨
+- **TSB -10 to -20:** Heavy training, manageable
+- **TSB -20 to -30:** Overreaching, risky
+- **TSB < -30:** Dangerous, high injury risk
 
 **Key:** Don't stay below -20 for more than 1-2 weeks.
 
@@ -820,7 +820,7 @@ Score < 30 → Strongly consider rest day
 
 ---
 
-## 🔗 Additional Resources
+## Additional Resources
 
 ### **Books:**
 - *The Scientist and the Stuntman* by Ross Tucker & Jonathan Dugas (training load theory)
@@ -910,32 +910,32 @@ Target TSB by end of week: -40 to -30
 
 ---
 
-## 📞 When to Seek Professional Help
+## When to Seek Professional Help
 
 **See a Sports Medicine Doctor if:**
-- 🚨 TSB < -50 for more than 2 weeks
-- 🚨 Resting HR elevated >10 bpm for 5+ days
-- 🚨 Persistent pain/injuries
-- 🚨 Extreme fatigue that doesn't improve with rest
-- 🚨 Depression, anxiety, or mood disorders
-- 🚨 Significant weight loss
-- 🚨 Frequent illness
+- TSB < -50 for more than 2 weeks
+- Resting HR elevated >10 bpm for 5+ days
+- Persistent pain/injuries
+- Extreme fatigue that doesn't improve with rest
+- Depression, anxiety, or mood disorders
+- Significant weight loss
+- Frequent illness
 
 **Consider a Running Coach if:**
-- ⚠️ You regularly exceed ACWR > 1.5
-- ⚠️ You don't know how to build a training plan
-- ⚠️ You have specific race goals
-- ⚠️ You want personalized guidance
+- You regularly exceed ACWR > 1.5
+- You don't know how to build a training plan
+- You have specific race goals
+- You want personalized guidance
 
 **Work with a Nutritionist if:**
-- ⚠️ You're losing weight unintentionally
-- ⚠️ You're not recovering between workouts
-- ⚠️ You have energy crashes during runs
-- ⚠️ You want to optimize fueling strategy
+- You're losing weight unintentionally
+- You're not recovering between workouts
+- You have energy crashes during runs
+- You want to optimize fueling strategy
 
 ---
 
-## 🎯 Final Takeaways
+## Final Takeaways
 
 ### **Key Principles:**
 
@@ -959,7 +959,7 @@ Target TSB by end of week: -40 to -30
 
 Your current situation is **recoverable**, but requires **immediate action**. Take the recovery seriously, and you'll come back stronger than before.
 
-**You've got this! 💪**
+**You've got this!**
 
 ---
 

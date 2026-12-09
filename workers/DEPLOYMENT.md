@@ -82,7 +82,7 @@ npm run secrets
 
 This reads `.dev.vars` and uploads each secret to Cloudflare.
 
-**⚠️ WARNING**: Make sure `.dev.vars` contains **production** values before running this!
+**WARNING**: Make sure `.dev.vars` contains **production** values before running this!
 
 ---
 

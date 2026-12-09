@@ -53,7 +53,7 @@ test_endpoint() {
     echo ""
 }
 
-echo -e "${BLUE}📝 Core Endpoints${NC}"
+echo -e "${BLUE}Core Endpoints${NC}"
 echo ""
 
 # Health check
@@ -62,13 +62,13 @@ test_endpoint "Health Check" "${API_URL}/api/health" 200
 # Public endpoints
 test_endpoint "Coaches List" "${API_URL}/api/coaches" 200
 
-echo -e "${BLUE}🔒 Authentication Endpoints${NC}"
+echo -e "${BLUE}Authentication Endpoints${NC}"
 echo ""
 
 # These should return 400 without proper params
 test_endpoint "Strava Status (no userId)" "${API_URL}/api/strava/status" 400
 
-echo -e "${BLUE}📊 Summary${NC}"
+echo -e "${BLUE}Summary${NC}"
 echo ""
 echo -e "   ${GREEN}Passed:${NC} $PASSED"
 echo -e "   ${RED}Failed:${NC} $FAILED"

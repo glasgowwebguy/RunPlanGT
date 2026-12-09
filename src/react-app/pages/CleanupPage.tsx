@@ -28,7 +28,7 @@ export default function CleanupPage() {
     setComplete(false);
     setLogs([]);
     setProgress(0);
-    addLog("🗑️ Starting cleanup process...\n");
+    addLog("Starting cleanup process...\n");
 
     try {
       const querySnapshot = await getDocs(collection(db, "runningPlans"));
@@ -50,7 +50,7 @@ export default function CleanupPage() {
 
       addLog("\n✅ Cleanup complete!");
       addLog(`   Successfully deleted: ${deleted} plans`);
-      addLog("\n🎉 Database is now empty and ready for fresh seeding!");
+      addLog("\nDatabase is now empty and ready for fresh seeding!");
       setComplete(true);
     } catch (error: any) {
       addLog(`❌ Fatal error during cleanup: ${error.message}`);
@@ -81,7 +81,7 @@ export default function CleanupPage() {
 
           <div className="mb-6 p-4 bg-red-500/10 border border-red-500/30 rounded-lg">
             <p className="text-red-400 text-sm">
-              ⚠️ <strong>Warning:</strong> This will permanently delete ALL
+ <strong>Warning:</strong> This will permanently delete ALL
               community plans. This action cannot be undone!
             </p>
           </div>

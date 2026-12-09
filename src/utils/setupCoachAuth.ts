@@ -13,7 +13,7 @@ import {
 } from "firebase/firestore";
 
 // Use the Coach Dashboard Firebase project (<coach-project-id>)
-// 👉 Coach dashboard Firebase project - set these in your shell or .env.local
+// Coach dashboard Firebase project - set these in your shell or .env.local
 //    before running this script (see .env.example).
 const firebaseConfig = {
   apiKey: process.env.VITE_COACH_FIREBASE_API_KEY,
@@ -24,7 +24,7 @@ const firebaseConfig = {
   appId: process.env.VITE_COACH_FIREBASE_APP_ID,
 };
 
-console.log("🔑 Using Firebase Coach Dashboard config:");
+console.log("Using Firebase Coach Dashboard config:");
 console.log(`   Project: ${firebaseConfig.projectId}`);
 console.log(`   Auth Domain: ${firebaseConfig.authDomain}\n`);
 
@@ -33,7 +33,7 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 async function setupCoachAuth() {
-  console.log("🔧 Setting up test coach authentication...\n");
+  console.log("Setting up test coach authentication...\n");
 
   try {
     // Coach credentials
@@ -41,7 +41,7 @@ async function setupCoachAuth() {
     const password = "password123";
 
     // Step 1: Create Firebase Auth user
-    console.log(`📧 Creating Firebase Auth user: ${email}`);
+    console.log(`Creating Firebase Auth user: ${email}`);
 
     let uid: string;
     try {
@@ -54,7 +54,7 @@ async function setupCoachAuth() {
       console.log(`✅ Auth user created with UID: ${uid}\n`);
     } catch (error: any) {
       if (error.code === "auth/email-already-in-use") {
-        console.log("⚠️  Auth user already exists, fetching UID...");
+        console.log("Auth user already exists, fetching UID...");
         // Sign in to get the UID
         const { signInWithEmailAndPassword } = await import("firebase/auth");
         const userCred = await signInWithEmailAndPassword(
@@ -70,18 +70,18 @@ async function setupCoachAuth() {
     }
 
     // Step 2: Check if old test_coach_1 document exists and delete it
-    console.log("🔍 Checking for old test coach document...");
+    console.log("Checking for old test coach document...");
     const oldCoachRef = doc(db, "coaches", "test_coach_1");
     const oldDocSnap = await getDoc(oldCoachRef);
 
     if (oldDocSnap.exists()) {
-      console.log("🗑️  Deleting old test_coach_1 document...");
+      console.log("Deleting old test_coach_1 document...");
       await deleteDoc(oldCoachRef);
       console.log("✅ Old document deleted\n");
     }
 
     // Step 3: Create new coach document with UID as document ID
-    console.log(`📝 Creating coach document with ID: ${uid}`);
+    console.log(`Creating coach document with ID: ${uid}`);
 
     const trialEndDate = new Date();
     trialEndDate.setMonth(trialEndDate.getMonth() + 8); // 8 months from now
@@ -119,12 +119,12 @@ async function setupCoachAuth() {
     console.log("✅ Coach document created successfully!\n");
 
     // Step 4: Also ensure test_coach_2 exists
-    console.log("🔍 Checking for second test coach...");
+    console.log("Checking for second test coach...");
     const coach2Ref = doc(db, "coaches", "test_coach_2");
     const coach2Snap = await getDoc(coach2Ref);
 
     if (!coach2Snap.exists()) {
-      console.log("📝 Creating second test coach (Duncan MacKenzie)...");
+      console.log("Creating second test coach (Duncan MacKenzie)...");
       await setDoc(coach2Ref, {
         email: "duncan.mackenzie@example.com",
         name: "Duncan MacKenzie",
@@ -157,13 +157,13 @@ async function setupCoachAuth() {
     }
 
     console.log("═══════════════════════════════════════════════");
-    console.log("🎉 Test coach authentication setup complete!");
+    console.log("Test coach authentication setup complete!");
     console.log("═══════════════════════════════════════════════\n");
-    console.log("📋 Login Credentials:");
+    console.log("Login Credentials:");
     console.log(`   Email: ${email}`);
     console.log(`   Password: ${password}`);
     console.log(`   UID: ${uid}`);
-    console.log(`\n🔗 Login URL: http://localhost:5173/coach/login`);
+    console.log(`\nLogin URL: http://localhost:5173/coach/login`);
     console.log(`\n✅ You can now login to the coach dashboard!\n`);
   } catch (error: any) {
     console.error("❌ Error:", error.message);
@@ -173,7 +173,7 @@ async function setupCoachAuth() {
 
 setupCoachAuth()
   .then(() => {
-    console.log("✨ Setup completed successfully");
+    console.log("Setup completed successfully");
     process.exit(0);
   })
   .catch((error) => {

@@ -34,12 +34,12 @@ export default function SeedPage() {
 
   const seedTestCoaches = async () => {
     setCoachLogs([]);
-    addCoachLog("🎓 Creating 3 pending test coaches...");
+    addCoachLog("Creating 3 pending test coaches...");
 
     try {
       await createPendingTestCoaches();
       addCoachLog("✅ Successfully created 3 pending coaches!");
-      addCoachLog("📍 Go to Admin Panel to approve them");
+      addCoachLog("Go to Admin Panel to approve them");
       setCoachesCreated(true);
     } catch (error: any) {
       addCoachLog(`❌ Error: ${error.message}`);
@@ -50,7 +50,7 @@ export default function SeedPage() {
     setIsSeeding(true);
     setComplete(false);
     setLogs([]);
-    addLog("🌱 Starting to seed 6 premium Scottish race plans...\n");
+    addLog("Starting to seed 6 premium Scottish race plans...\n");
 
     try {
       let successCount = 0;
@@ -131,7 +131,7 @@ export default function SeedPage() {
         },
       ];
 
-      addLog(`\n🏴 Creating 6 premium Scottish race training plans...\n`);
+      addLog(`\nCreating 6 premium Scottish race training plans...\n`);
 
       for (const scotPlan of scottishPlans) {
         try {
@@ -237,7 +237,7 @@ export default function SeedPage() {
           successCount++;
           setProgress(successCount);
           addLog(
-            `✓ ${successCount}/6: ${plan.planName} (${plan.weeks} weeks, ${plan.thumbsUp} 👍)`
+            `✓ ${successCount}/6: ${plan.planName} (${plan.weeks} weeks, ${plan.thumbsUp} )`
           );
 
           // Small delay
@@ -254,9 +254,9 @@ export default function SeedPage() {
         addLog(`   Failed: ${errorCount} plans`);
       }
       addLog(
-        `\n🏴 Total in database: ${successCount} premium Scottish training plans`
+        `\nTotal in database: ${successCount} premium Scottish training plans`
       );
-      addLog("\n🎉 Go to Community page to see all plans!");
+      addLog("\nGo to Community page to see all plans!");
       setComplete(true);
     } catch (error: any) {
       addLog(`❌ Fatal error during seeding: ${error.message}`);
@@ -280,7 +280,7 @@ export default function SeedPage() {
       <main className="max-w-4xl mx-auto px-6 py-8 space-y-8">
         {/* Test Coaches Section */}
         <div className="card-gradient rounded-2xl p-8">
-          <h1 className="text-4xl font-bold mb-4">🎓 Create Test Coaches</h1>
+          <h1 className="text-4xl font-bold mb-4">Create Test Coaches</h1>
           <p className="text-secondary mb-6">
             Create 3 pending coach applications to test the admin approval flow.
           </p>
@@ -318,7 +318,7 @@ export default function SeedPage() {
 
           <div className="mb-6 p-4 bg-yellow-500/10 border border-yellow-500/30 rounded-lg">
             <p className="text-yellow-400 text-sm">
-              ⚠️ <strong>Important:</strong> Only run this once! Running it
+ <strong>Important:</strong> Only run this once! Running it
               multiple times will create duplicate plans.
             </p>
           </div>

@@ -20,7 +20,7 @@
  */
 export async function matchActivityToWorkout(planId, date, distance, env) {
   try {
-    console.log(`🔍 [matchActivityToWorkout] Matching activity on ${date} (${distance.toFixed(2)}mi) to plan ${planId}`);
+    console.log(`[matchActivityToWorkout] Matching activity on ${date} (${distance.toFixed(2)}mi) to plan ${planId}`);
 
     // Get the training plan from Firestore
     const planDoc = await firestoreMainRequest(
@@ -62,14 +62,14 @@ export async function matchActivityToWorkout(planId, date, distance, env) {
     }
 
     if (!matchedWeek) {
-      console.log(`⚠️ [matchActivityToWorkout] No week found for date ${date}`);
+      console.log(`[matchActivityToWorkout] No week found for date ${date}`);
       return {
         matched: false,
         reason: 'Activity date outside plan range'
       };
     }
 
-    console.log(`📅 [matchActivityToWorkout] Found week ${matchedWeek.weekNumber}`);
+    console.log(`[matchActivityToWorkout] Found week ${matchedWeek.weekNumber}`);
 
     // Find the day matching the activity date
     let matchedDay = null;
@@ -85,7 +85,7 @@ export async function matchActivityToWorkout(planId, date, distance, env) {
     }
 
     if (!matchedDay || !matchedDay.workout || matchedDay.workout.type === 'Rest') {
-      console.log(`⚠️ [matchActivityToWorkout] No workout or rest day on ${date}`);
+      console.log(`[matchActivityToWorkout] No workout or rest day on ${date}`);
       return {
         matched: false,
         reason: 'No workout planned for this date'
@@ -136,7 +136,7 @@ export async function matchActivityToWorkout(planId, date, distance, env) {
       };
     }
 
-    console.log(`⚠️ [matchActivityToWorkout] Distance mismatch: ${distance.toFixed(2)}mi vs ${plannedDistance}mi (diff: ${distanceDiff.toFixed(2)}mi, tolerance: ${tolerance.toFixed(2)}mi)`);
+    console.log(`[matchActivityToWorkout] Distance mismatch: ${distance.toFixed(2)}mi vs ${plannedDistance}mi (diff: ${distanceDiff.toFixed(2)}mi, tolerance: ${tolerance.toFixed(2)}mi)`);
 
     return {
       matched: false,
@@ -165,7 +165,7 @@ export async function matchActivityToWorkout(planId, date, distance, env) {
  */
 export async function updateWorkoutCompletion(planId, weekIndex, dayIndex, actualData, status, env) {
   try {
-    console.log(`💾 [updateWorkoutCompletion] Updating plan ${planId}, week ${weekIndex}, day ${dayIndex}`);
+    console.log(`[updateWorkoutCompletion] Updating plan ${planId}, week ${weekIndex}, day ${dayIndex}`);
 
     // Get the current plan
     const planDoc = await firestoreMainRequest(
@@ -240,7 +240,7 @@ export async function updateWorkoutCompletion(planId, weekIndex, dayIndex, actua
       return sum;
     }, 0);
 
-    console.log(`📊 [updateWorkoutCompletion] Week ${week.weekNumber} total: ${week.totalMiles.toFixed(2)}mi`);
+    console.log(`[updateWorkoutCompletion] Week ${week.weekNumber} total: ${week.totalMiles.toFixed(2)}mi`);
 
     // Save back to Firestore
     const updateData = objectToFirestore(plan);
@@ -272,7 +272,7 @@ export async function updateWorkoutCompletion(planId, weekIndex, dayIndex, actua
  */
 export async function processActivitiesBatch(planId, userId, activities, features, env) {
   try {
-    console.log(`🔄 [processActivitiesBatch] Processing ${activities.length} activities for plan ${planId}`);
+    console.log(`[processActivitiesBatch] Processing ${activities.length} activities for plan ${planId}`);
 
     const results = {
       total: activities.length,
@@ -333,7 +333,7 @@ export async function processActivitiesBatch(planId, userId, activities, feature
 
           console.log(`✅ [processActivitiesBatch] Activity ${activity.id} matched and updated`);
         } else {
-          console.log(`⚠️ [processActivitiesBatch] Activity ${activity.id} not matched: ${matchResult.reason}`);
+          console.log(`[processActivitiesBatch] Activity ${activity.id} not matched: ${matchResult.reason}`);
         }
       } catch (error) {
         console.error(`❌ [processActivitiesBatch] Failed to process activity ${activity.id}:`, error);

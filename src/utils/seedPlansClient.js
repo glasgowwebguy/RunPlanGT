@@ -354,7 +354,7 @@ function generateMockPlanData(experienceLevel) {
 
 // Main seed function
 async function seedPlans() {
-  console.log("🌱 Starting to seed community plans...\n");
+  console.log("Starting to seed community plans...\n");
 
   try {
     const experienceLevels = ["Beginner", "Intermediate", "Advanced", "Elite"];
@@ -430,7 +430,7 @@ async function seedPlans() {
         successCount + 1
       } plans (including your uploaded plan)`
     );
-    console.log("\n🎉 Refresh the community page to see all plans!");
+    console.log("\nRefresh the community page to see all plans!");
   } catch (error) {
     console.error("❌ Fatal error during seeding:", error);
   }

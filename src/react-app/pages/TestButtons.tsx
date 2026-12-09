@@ -50,14 +50,14 @@ export default function TestButtons() {
               to="/coach/signup"
               className="w-full flex items-center justify-center gap-2 bg-orange-600 hover:bg-orange-700 px-6 py-4 rounded-lg text-white font-semibold transition-all text-lg"
             >
-              🎓 Become a Coach
+              Become a Coach
             </Link>
 
             <Link
               to="/coach/login"
               className="w-full flex items-center justify-center gap-2 bg-blue-600 hover:bg-blue-700 px-6 py-4 rounded-lg text-white font-semibold transition-all text-lg"
             >
-              🎓 Coach Login (Test)
+              Coach Login (Test)
             </Link>
 
             <button
@@ -69,7 +69,7 @@ export default function TestButtons() {
                 ? "✅ Test Coaches Created!"
                 : creatingCoaches
                 ? "Creating..."
-                : "🎓 Create Test Coaches"}
+                : "Create Test Coaches"}
             </button>
           </div>
 
@@ -80,13 +80,13 @@ export default function TestButtons() {
               to="/admin/pending-coaches"
               className="w-full flex items-center justify-center gap-2 bg-purple-600 hover:bg-purple-700 px-6 py-4 rounded-lg text-white font-semibold transition-all text-lg"
             >
-              🛡️ Admin Login (Test)
+              Admin Login (Test)
             </Link>
           </div>
 
           <div className="mt-8 p-4 bg-blue-900/30 border border-blue-500/30 rounded-lg">
             <h3 className="text-lg font-semibold mb-2 text-blue-300">
-              📝 Testing Instructions
+              Testing Instructions
             </h3>
             <ol className="text-sm text-secondary space-y-2 list-decimal list-inside">
               <li>

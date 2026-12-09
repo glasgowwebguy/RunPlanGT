@@ -68,10 +68,10 @@ export default function StravaActivitiesList({
   useEffect(() => {
     const unsubscribe = auth.onAuthStateChanged((user) => {
       if (user?.uid) {
-        console.log("🔐 [StravaActivitiesList] User authenticated:", user.uid);
+        console.log("[StravaActivitiesList] User authenticated:", user.uid);
         setAuthenticatedUserId(user.uid);
       } else {
-        console.log("🚫 [StravaActivitiesList] No authenticated user");
+        console.log("[StravaActivitiesList] No authenticated user");
         setAuthenticatedUserId(null);
         setError("Please sign in to sync Strava activities");
         setLoading(false);
@@ -84,7 +84,7 @@ export default function StravaActivitiesList({
   // Fetch activities when auth is ready and week changes
   useEffect(() => {
     if (!authenticatedUserId) {
-      console.log("⏳ [StravaActivitiesList] Waiting for authentication...");
+      console.log("[StravaActivitiesList] Waiting for authentication...");
       return;
     }
 
@@ -113,7 +113,7 @@ export default function StravaActivitiesList({
     // Prevent duplicate requests
     if (fetchInProgress.current || lastFetchKey.current === fetchKey) {
       console.log(
-        "🚫 [StravaActivitiesList] Skipping duplicate fetch:",
+        "[StravaActivitiesList] Skipping duplicate fetch:",
         fetchKey
       );
       return;
@@ -138,7 +138,7 @@ export default function StravaActivitiesList({
       setLoading(true);
       setError(null);
 
-      console.log("📡 [StravaActivitiesList] Fetching activities:", fetchKey);
+      console.log("[StravaActivitiesList] Fetching activities:", fetchKey);
 
       const response = await fetch(`${WORKER_URL}/api/strava/sync`, {
         method: "POST",
@@ -170,7 +170,7 @@ export default function StravaActivitiesList({
           retryCount.current++;
           const delay = Math.pow(2, retryCount.current) * 1000; // 2s, 4s, 8s
           console.warn(
-            `⚠️ [StravaActivitiesList] Server error, retrying in ${delay}ms (attempt ${retryCount.current}/${maxRetries})`
+            `[StravaActivitiesList] Server error, retrying in ${delay}ms (attempt ${retryCount.current}/${maxRetries})`
           );
 
           fetchInProgress.current = false; // Allow retry

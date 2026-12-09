@@ -81,7 +81,7 @@ function findBestMatch(
   const workoutDateStr = workout.date.split('T')[0];
 
   for (const activity of activities) {
-    // ⭐ FIX: Use start_date_local (athlete's timezone) to match activities to correct day
+    // FIX: Use start_date_local (athlete's timezone) to match activities to correct day
     const activityStart = (activity as any).start_date_local || activity.start_date;
     const activityDateStr = activityStart.split('T')[0];
 

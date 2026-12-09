@@ -6,7 +6,7 @@
 import { initializeApp } from "firebase/app";
 import { getFirestore, doc, setDoc } from "firebase/firestore";
 
-// 👉 Coach dashboard Firebase project - set these in your shell or .env.local
+// Coach dashboard Firebase project - set these in your shell or .env.local
 //    before running this script (see .env.example).
 const firebaseConfig = {
   apiKey: process.env.VITE_COACH_FIREBASE_API_KEY,
@@ -86,7 +86,7 @@ const TEST_COACHES = [
 ];
 
 async function seedCoaches() {
-  console.log("🌱 Seeding test coaches to Firestore...\n");
+  console.log("Seeding test coaches to Firestore...\n");
 
   for (const coach of TEST_COACHES) {
     const { id, ...coachData } = coach;
@@ -99,7 +99,7 @@ async function seedCoaches() {
     }
   }
 
-  console.log("\n🎉 Test coaches seeded successfully!");
+  console.log("\nTest coaches seeded successfully!");
   console.log("\nYou can now:");
   console.log("1. Start the worker: cd workers && wrangler dev");
   console.log("2. Start the frontend: npm run dev");

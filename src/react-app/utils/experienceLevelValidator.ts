@@ -224,7 +224,7 @@ export function validateExperienceLevel(
   if (thresholds.min === 0 && thresholds.max === 0) {
     return {
       isAppropriate: false,
-      message: `⚠️ ${thresholds.recommended}`,
+      message: `${thresholds.recommended}`,
       suggestedLevel: "Intermediate",
     };
   }
@@ -234,7 +234,7 @@ export function validateExperienceLevel(
     const thresholdRange = formatThresholdRange(thresholds.min, thresholds.max);
     return {
       isAppropriate: false,
-      message: `⚠️ Your current mileage (${displayMileage.toFixed(
+      message: `Your current mileage (${displayMileage.toFixed(
         1
       )} ${unitLabel}) is below the recommended minimum for ${experienceLevel} level. Recommended range: ${thresholdRange}`,
     };
@@ -245,7 +245,7 @@ export function validateExperienceLevel(
     const suggestedLevel = getSuggestedLevel(raceDistance, currentWeeklyMiles);
     return {
       isAppropriate: false,
-      message: `💡 Your current mileage (${displayMileage.toFixed(
+      message: `Your current mileage (${displayMileage.toFixed(
         1
       )} ${unitLabel}) suggests you may be ready for ${suggestedLevel} level training. Consider selecting a more challenging plan.`,
       suggestedLevel,
@@ -260,7 +260,7 @@ export function validateExperienceLevel(
     const thresholdRange = formatThresholdRange(thresholds.min, thresholds.max);
     return {
       isAppropriate: true,
-      message: `ℹ️ Suggested starting mileage for ${experienceLevel} level: ${displayMileage.toFixed(
+      message: `Suggested starting mileage for ${experienceLevel} level: ${displayMileage.toFixed(
         1
       )} ${unitLabel}. Recommended range: ${thresholdRange}`,
       isSuggestedStarting: true,

@@ -75,11 +75,11 @@ export function useAdaptiveRecommendations({
   const [showModal, setShowModal] = useState(false);
   const [showSuccessNotification, setShowSuccessNotification] = useState(false);
   const [matchedWorkouts, setMatchedWorkouts] = useState<MatchedWorkoutData[]>([]);
-  const [isDataStable, setIsDataStable] = useState(false); // ✨ Prevent flash while loading
+  const [isDataStable, setIsDataStable] = useState(false); // Prevent flash while loading
 
-  // ✨ Reset data stability flag when week changes
+  // Reset data stability flag when week changes
   useEffect(() => {
-    console.log(`🔄 Week changed, resetting data stability flag`);
+    console.log(`Week changed, resetting data stability flag`);
     setIsDataStable(false);
     setShowModal(false);
     setRecommendation(null);
@@ -95,16 +95,16 @@ export function useAdaptiveRecommendations({
 
   // Check for recommendations when viewing a completed week
   useEffect(() => {
-    console.log(`\n🔍 ========== ADAPTIVE RECOMMENDATIONS CHECK ==========`);
-    console.log(`📅 Current viewing week: ${currentWeek?.weekNumber || 'null'} (${currentWeek?.startDate} to ${currentWeek?.endDate})`);
-    console.log(`📅 Next week: ${nextWeek?.weekNumber || 'null'}`);
-    console.log(`📊 Strava activities count: ${stravaActivities.length}`);
-    console.log(`📦 All weeks count: ${allWeeks.length}`);
-    console.log(`🕐 Today's date: ${new Date().toISOString()}`);
-    console.log(`⏰ Is data stable: ${isDataStable}`);
+    console.log(`\n========== ADAPTIVE RECOMMENDATIONS CHECK ==========`);
+    console.log(`Current viewing week: ${currentWeek?.weekNumber || 'null'} (${currentWeek?.startDate} to ${currentWeek?.endDate})`);
+    console.log(`Next week: ${nextWeek?.weekNumber || 'null'}`);
+    console.log(`Strava activities count: ${stravaActivities.length}`);
+    console.log(`All weeks count: ${allWeeks.length}`);
+    console.log(`Today's date: ${new Date().toISOString()}`);
+    console.log(`Is data stable: ${isDataStable}`);
 
     if (!currentWeek || !nextWeek || !allWeeks.length) {
-      console.log(`⏭️ SKIPPING: missing required data`);
+      console.log(`SKIPPING: missing required data`);
       console.log(`  - Has currentWeek: ${!!currentWeek}`);
       console.log(`  - Has nextWeek: ${!!nextWeek}`);
       console.log(`  - Has allWeeks: ${allWeeks.length > 0}`);
@@ -113,25 +113,25 @@ export function useAdaptiveRecommendations({
       return;
     }
 
-    // ✨ Don't process if data isn't stable yet (prevents flash during loading)
+    // Don't process if data isn't stable yet (prevents flash during loading)
     if (!isDataStable) {
-      console.log(`⏳ WAITING: Data not stable yet, skipping recommendation check`);
+      console.log(`WAITING: Data not stable yet, skipping recommendation check`);
       setRecommendation(null);
       setShowModal(false);
       return;
     }
 
-    // ✨ If no Strava activities after data is stable, clear matched workouts
+    // If no Strava activities after data is stable, clear matched workouts
     if (!stravaActivities.length) {
-      console.log(`⏭️ SKIPPING: No Strava activities available`);
+      console.log(`SKIPPING: No Strava activities available`);
       setMatchedWorkouts([]);
       setRecommendation(null);
       setShowModal(false);
       return;
     }
 
-    // ✨ ALWAYS match activities for display purposes (completed/missed badges)
-    console.log(`\n🔍 STEP 1: Matching Strava activities to week ${currentWeek.weekNumber} for display...`);
+    // ALWAYS match activities for display purposes (completed/missed badges)
+    console.log(`\nSTEP 1: Matching Strava activities to week ${currentWeek.weekNumber} for display...`);
     const { matchedWorkouts: matched, performance } = matchStravaActivitiesToWeek(
       currentWeek,
       stravaActivities
@@ -139,24 +139,24 @@ export function useAdaptiveRecommendations({
     setMatchedWorkouts(matched);
     console.log(`✅ Matched ${matched.filter(m => m.status === 'completed').length} completed workouts`);
 
-    // ✨ STEP 2: Show recommendations for RECENTLY COMPLETED weeks (not distant past)
-    console.log(`\n🔍 STEP 2: Determining if recommendation should be shown...`);
+    // STEP 2: Show recommendations for RECENTLY COMPLETED weeks (not distant past)
+    console.log(`\nSTEP 2: Determining if recommendation should be shown...`);
     const todayWeekNumber = getCurrentWeekNumber(allWeeks);
-    console.log(`📅 Today's actual current week number: ${todayWeekNumber}`);
-    console.log(`📅 Week being viewed: ${currentWeek.weekNumber}`);
+    console.log(`Today's actual current week number: ${todayWeekNumber}`);
+    console.log(`Week being viewed: ${currentWeek.weekNumber}`);
 
     const isCurrentWeek = currentWeek.weekNumber === todayWeekNumber;
     const isPreviousWeek = currentWeek.weekNumber === (todayWeekNumber - 1);
     const isRecentlyCompleted = isCurrentWeek || isPreviousWeek;
 
-    console.log(`🎯 Is current week? ${isCurrentWeek ? 'YES' : 'NO'}`);
-    console.log(`🎯 Is previous week (just completed)? ${isPreviousWeek ? 'YES' : 'NO'}`);
-    console.log(`🎯 Is recently completed (eligible for recommendation)? ${isRecentlyCompleted ? 'YES ✅' : 'NO ❌'}`);
+    console.log(`Is current week? ${isCurrentWeek ? 'YES' : 'NO'}`);
+    console.log(`Is previous week (just completed)? ${isPreviousWeek ? 'YES' : 'NO'}`);
+    console.log(`Is recently completed (eligible for recommendation)? ${isRecentlyCompleted ? 'YES ✅' : 'NO ❌'}`);
 
     if (!isRecentlyCompleted) {
-      console.log(`\n⏭️ NOT RECENTLY COMPLETED: Week ${currentWeek.weekNumber} is too far in the past/future (current: ${todayWeekNumber})`);
+      console.log(`\nNOT RECENTLY COMPLETED: Week ${currentWeek.weekNumber} is too far in the past/future (current: ${todayWeekNumber})`);
       console.log(`✅ Activities matched for display, but NO RECOMMENDATION MODAL`);
-      console.log(`🔍 ===================================================\n`);
+      console.log(`===================================================\n`);
       setRecommendation(null);
       setShowModal(false);
       return;
@@ -166,7 +166,7 @@ export function useAdaptiveRecommendations({
 
     // Only check if week is complete enough for analysis
     if (!isWeekComplete(currentWeek)) {
-      console.log(`  ⏭️ Week ${currentWeek.weekNumber} is not yet complete enough for recommendation`);
+      console.log(`  Week ${currentWeek.weekNumber} is not yet complete enough for recommendation`);
       setRecommendation(null);
       setShowModal(false);
       return;
@@ -179,7 +179,7 @@ export function useAdaptiveRecommendations({
     const acceptedRecs = acceptedRecsStr ? new Set<number>(JSON.parse(acceptedRecsStr)) : new Set<number>();
 
     if (acceptedRecs.has(currentWeek.weekNumber)) {
-      console.log(`  ⏭️ Week ${currentWeek.weekNumber} recommendation already accepted`);
+      console.log(`  Week ${currentWeek.weekNumber} recommendation already accepted`);
       setRecommendation(null);
       setShowModal(false);
       return;
@@ -190,15 +190,15 @@ export function useAdaptiveRecommendations({
     const hasWeekTypeFlag = nextWeek.hasBeenAdjusted;
 
     if (hasLocalStorageFlag || hasWeekTypeFlag) {
-      console.log(`  ⏭️ SKIPPING: Week ${nextWeek.weekNumber} already adjusted (localStorage: ${hasLocalStorageFlag}, WeekType: ${hasWeekTypeFlag})`);
+      console.log(`  SKIPPING: Week ${nextWeek.weekNumber} already adjusted (localStorage: ${hasLocalStorageFlag}, WeekType: ${hasWeekTypeFlag})`);
       setRecommendation(null);
       setShowModal(false);
       return;
     }
 
-    console.log(`\n🔍 STEP 3: Generating recommendation for current week ${currentWeek.weekNumber}...`);
-    console.log(`  📅 Week dates: ${currentWeek.startDate} to ${currentWeek.endDate}`);
-    console.log(`  🎯 Using already-matched workouts: ${matched.length} total`);
+    console.log(`\nSTEP 3: Generating recommendation for current week ${currentWeek.weekNumber}...`);
+    console.log(`  Week dates: ${currentWeek.startDate} to ${currentWeek.endDate}`);
+    console.log(`  Using already-matched workouts: ${matched.length} total`);
 
     // Generate recommendation if needed (using already-matched activities)
     // ✅ Phase 2: Pass all new parameters for multi-factor analysis
@@ -229,9 +229,9 @@ export function useAdaptiveRecommendations({
       return;
     }
 
-    console.log(`\n✨ Accepting recommendation ${recommendationId}...`);
-    console.log(`📊 Matched workouts count: ${matchedWorkouts.length}`);
-    console.log(`📊 Matched workouts data:`, matchedWorkouts.map(mw => ({
+    console.log(`\nAccepting recommendation ${recommendationId}...`);
+    console.log(`Matched workouts count: ${matchedWorkouts.length}`);
+    console.log(`Matched workouts data:`, matchedWorkouts.map(mw => ({
       day: mw.day.dayName,
       status: mw.status,
       actualDistance: mw.aggregatedStats?.totalDistance || mw.actual?.[0]?.distance,
@@ -240,7 +240,7 @@ export function useAdaptiveRecommendations({
 
     try {
       // Apply recommendation to training plan
-      console.log(`🔧 Calling applyRecommendation...`);
+      console.log(`Calling applyRecommendation...`);
       const { updatedCurrentWeek, updatedNextWeek } = applyRecommendation(
         currentWeek,
         nextWeek,
@@ -248,16 +248,16 @@ export function useAdaptiveRecommendations({
         matchedWorkouts
       );
 
-      console.log(`🔧 Updated current week days:`, updatedCurrentWeek.days.map(d => ({
+      console.log(`Updated current week days:`, updatedCurrentWeek.days.map(d => ({
         day: d.dayName,
         distance: d.workout?.distance,
         type: d.workout?.type
       })));
-      console.log(`🔧 Updated current week total: ${updatedCurrentWeek.totalMiles}mi`);
-      console.log(`🔧 Updated next week total: ${updatedNextWeek.totalMiles}mi`);
+      console.log(`Updated current week total: ${updatedCurrentWeek.totalMiles}mi`);
+      console.log(`Updated next week total: ${updatedNextWeek.totalMiles}mi`);
 
       // Call parent to update training plan
-      console.log(`💾 Calling onApplyRecommendation to save...`);
+      console.log(`Calling onApplyRecommendation to save...`);
       onApplyRecommendation(updatedCurrentWeek, updatedNextWeek);
 
       // Mark recommendation as accepted in localStorage

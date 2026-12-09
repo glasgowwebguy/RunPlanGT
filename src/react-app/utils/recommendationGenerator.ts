@@ -69,7 +69,7 @@ export function matchStravaActivitiesToWeek(
   userMaxHR: number = 185
 ): MatchResult {
 
-  console.log(`\n🔍 [matchStravaActivitiesToWeek] Matching ${activities.length} activities to week ${week.weekNumber}`);
+  console.log(`\n[matchStravaActivitiesToWeek] Matching ${activities.length} activities to week ${week.weekNumber}`);
 
   const matchedWorkouts: MatchedWorkoutData[] = [];
 
@@ -84,7 +84,7 @@ export function matchStravaActivitiesToWeek(
     activitiesByDate.get(activityDate)!.push(activity);
   });
 
-  console.log(`  📅 Activities grouped by date:`, Array.from(activitiesByDate.keys()));
+  console.log(`  Activities grouped by date:`, Array.from(activitiesByDate.keys()));
 
   // STEP 2: Match ALL activities for each day
   let completedWorkouts = 0;
@@ -99,7 +99,7 @@ export function matchStravaActivitiesToWeek(
     const dayDate = format(startOfDay(parseISO(day.date)), 'yyyy-MM-dd');
     const dayActivities = activitiesByDate.get(dayDate) || [];
 
-    console.log(`\n  📍 Matching day: ${day.dayName} ${dayDate}`);
+    console.log(`\n  Matching day: ${day.dayName} ${dayDate}`);
     console.log(`     Found ${dayActivities.length} activities on this date`);
     console.log(`     Workout type: ${day.workout?.type || 'none'}`);
 
@@ -136,7 +136,7 @@ export function matchStravaActivitiesToWeek(
 
         matchedWorkouts.push({ day, actual: actualDataArray, aggregatedStats, status: 'bonus' });
         actualMiles += aggregatedStats.totalDistance;
-        console.log(`     🎁 Bonus: ${actualDataArray.length} activities (${aggregatedStats.totalDistance.toFixed(2)}mi total)`);
+        console.log(`     Bonus: ${actualDataArray.length} activities (${aggregatedStats.totalDistance.toFixed(2)}mi total)`);
       } else {
         matchedWorkouts.push({ day, status: 'planned' });
       }
@@ -155,7 +155,7 @@ export function matchStravaActivitiesToWeek(
         matchedWorkouts.push({ day, status: 'missed' });
         skippedWorkouts++;
       } else {
-        console.log(`     ⏳ Future day → PLANNED`);
+        console.log(`     Future day → PLANNED`);
         matchedWorkouts.push({ day, status: 'planned' });
       }
       continue;
@@ -229,10 +229,10 @@ export function matchStravaActivitiesToWeek(
     avgHeartRate,
   };
 
-  console.log(`  📊 Performance: ${completedWorkouts}/${totalPlannedWorkouts} workouts (${Math.round(completionRate * 100)}%)`);
-  console.log(`  📏 Mileage: ${actualMiles.toFixed(1)}mi / ${totalPlannedMiles.toFixed(1)}mi planned`);
+  console.log(`  Performance: ${completedWorkouts}/${totalPlannedWorkouts} workouts (${Math.round(completionRate * 100)}%)`);
+  console.log(`  Mileage: ${actualMiles.toFixed(1)}mi / ${totalPlannedMiles.toFixed(1)}mi planned`);
 
-  // 🔍 DETAILED MATCH RESULTS LOGGING
+  // DETAILED MATCH RESULTS LOGGING
   console.log('\n========== MATCH RESULTS ==========');
   console.log(`Week ${week.weekNumber} (${week.startDate} to ${week.endDate})`);
   console.log(`Total activities to match: ${activities.length}`);
@@ -246,7 +246,7 @@ export function matchStravaActivitiesToWeek(
         console.log(`       [${i+1}] Distance: ${act.distance.toFixed(2)} mi, ID: ${act.stravaActivityId}`);
       });
       if (mw.aggregatedStats) {
-        console.log(`    📊 Total Distance: ${mw.aggregatedStats.totalDistance.toFixed(2)} mi`);
+        console.log(`    Total Distance: ${mw.aggregatedStats.totalDistance.toFixed(2)} mi`);
       }
     } else {
       console.log(`    ❌ No activity matched`);
@@ -270,8 +270,8 @@ export function matchStravaActivitiesToWeek(
  * 5. Intensity compliance (HR zones)
  * 6. Consecutive hard days
  * 7. Volume spike (10% rule)
- * 8. Training load metrics (ATL/CTL/TSB/ACWR) ⭐ NEW
- * 9. Historical baseline comparison ⭐ NEW
+ * 8. Training load metrics (ATL/CTL/TSB/ACWR) NEW
+ * 9. Historical baseline comparison NEW
  */
 export function generateRecommendation(
   completedWeek: WeekType,
@@ -282,18 +282,18 @@ export function generateRecommendation(
   userMaxHR: number = 185
 ): CoachRecommendation | null {
 
-  console.log(`\n💡 [generateRecommendation] Analyzing week ${completedWeek.weekNumber}...`);
+  console.log(`\n[generateRecommendation] Analyzing week ${completedWeek.weekNumber}...`);
 
   // ✅ FACTOR 1: Check if week has already been adjusted (CRITICAL)
   if (nextWeek.hasBeenAdjusted) {
-    console.log(`  ⚠️ Week ${nextWeek.weekNumber} already adjusted - skipping recommendation`);
+    console.log(`  Week ${nextWeek.weekNumber} already adjusted - skipping recommendation`);
     console.log(`    Adjustment history:`, nextWeek.adjustmentHistory);
     return null;
   }
 
   // ✅ FACTOR 2: Check for race week
   if (nextWeek.containsRaceDay && nextWeek.raceDetails?.isKeyRace) {
-    console.log(`  🏁 Race week detected - providing race-specific guidance`);
+    console.log(`  Race week detected - providing race-specific guidance`);
     return generateRaceWeekGuidance(completedWeek, nextWeek, performance);
   }
 
@@ -305,28 +305,28 @@ export function generateRecommendation(
 
   // ✅ FACTOR 4: Check for recommendation loop (3+ consecutive reductions)
   if (checkRecommendationLoop(allWeeks, completedWeek)) {
-    console.log(`  🔄 Recommendation loop detected - suggesting recovery week`);
+    console.log(`  Recommendation loop detected - suggesting recovery week`);
     return generateRecoveryWeekRecommendation(completedWeek, nextWeek, performance);
   }
 
   // ✅ FACTOR 5: Analyze intensity compliance
   const intensityAnalysis = analyzeIntensityCompliance(recentActivities, userMaxHR);
-  console.log(`  📊 Intensity analysis:`, intensityAnalysis);
+  console.log(`  Intensity analysis:`, intensityAnalysis);
 
   // ✅ FACTOR 6: Calculate consecutive hard days
   const consecutiveHardDays = calculateConsecutiveHardDays(recentActivities, userMaxHR);
-  console.log(`  🔥 Consecutive hard days: ${consecutiveHardDays}`);
+  console.log(`  Consecutive hard days: ${consecutiveHardDays}`);
 
   // ✅ FACTOR 7: Check volume spike (10% rule)
   const volumeSpike = checkVolumeSpike(allWeeks, completedWeek);
-  console.log(`  📈 Volume spike: ${(volumeSpike * 100).toFixed(1)}%`);
+  console.log(`  Volume spike: ${(volumeSpike * 100).toFixed(1)}%`);
 
   // ✅ NEW FACTOR 8: Calculate training load metrics (ATL/CTL/TSB)
   let loadMetrics: LoadMetrics | null = null;
   if (recentActivities.length >= 7) {
     loadMetrics = calculateTrainingLoadFromActivities(recentActivities, userMaxHR);
-    console.log(`  ⚡ Training Load: ATL=${loadMetrics.acute}, CTL=${loadMetrics.chronic}, TSB=${loadMetrics.tsb}, ACWR=${loadMetrics.acwr}`);
-    console.log(`  🎯 Injury Risk: ${loadMetrics.injuryRisk}`);
+    console.log(`  Training Load: ATL=${loadMetrics.acute}, CTL=${loadMetrics.chronic}, TSB=${loadMetrics.tsb}, ACWR=${loadMetrics.acwr}`);
+    console.log(`  Injury Risk: ${loadMetrics.injuryRisk}`);
   }
 
   // ✅ NEW FACTOR 9: Compare to historical baseline
@@ -335,8 +335,8 @@ export function generateRecommendation(
   if (baseline && completedWeek.totalMiles > 0) {
     const weekRuns = completedWeek.days.filter(d => d.workout && d.workout.type !== 'Rest').length;
     baselineComparison = compareToBaseline(completedWeek.totalMiles, weekRuns, baseline);
-    console.log(`  📊 Baseline: ${baselineComparison.volumeDeviation > 0 ? '+' : ''}${baselineComparison.volumeDeviation.toFixed(0)}% from baseline`);
-    console.log(`  🎯 Baseline Risk: ${baselineComparison.riskLevel}`);
+    console.log(`  Baseline: ${baselineComparison.volumeDeviation > 0 ? '+' : ''}${baselineComparison.volumeDeviation.toFixed(0)}% from baseline`);
+    console.log(`  Baseline Risk: ${baselineComparison.riskLevel}`);
   }
 
   // Determine reduction percent based on multiple factors
@@ -351,7 +351,7 @@ export function generateRecommendation(
   if (loadMetrics) {
     const loadAdjustment = getLoadBasedAdjustment(loadMetrics);
     if (Math.abs(loadAdjustment.adjustmentPercent) > Math.abs(reductionPercent)) {
-      console.log(`  ⚡ Training load override: ${loadAdjustment.adjustmentPercent}% (was ${reductionPercent}%)`);
+      console.log(`  Training load override: ${loadAdjustment.adjustmentPercent}% (was ${reductionPercent}%)`);
       reductionPercent = loadAdjustment.adjustmentPercent;
     }
   }
@@ -359,10 +359,10 @@ export function generateRecommendation(
   // Adjust based on baseline comparison
   if (baselineComparison && baselineComparison.riskLevel === 'high') {
     reductionPercent = Math.min(reductionPercent, -10); // Ensure at least 10% reduction
-    console.log(`  📊 Baseline risk adjustment: ensuring min -10% reduction`);
+    console.log(`  Baseline risk adjustment: ensuring min -10% reduction`);
   }
 
-  console.log(`  📉 Final recommended adjustment: ${reductionPercent > 0 ? '+' : ''}${reductionPercent}%`);
+  console.log(`  Final recommended adjustment: ${reductionPercent > 0 ? '+' : ''}${reductionPercent}%`);
 
   // Generate reasoning
   const reasoning = generateMultiFactorReasoning(
@@ -438,22 +438,22 @@ function calculateReductionPercent(
   // Adjust based on intensity overload
   if (intensityAnalysis.percentRunningTooHard > 0.5) {
     reductionPercent -= 2; // Additional 2% reduction
-    console.log(`    ⚠️ Intensity overload detected - adding 2% reduction`);
+    console.log(`    Intensity overload detected - adding 2% reduction`);
   }
 
   // Adjust based on consecutive hard days
   if (consecutiveHardDays >= 3) {
     reductionPercent -= 2; // Additional 2% reduction
-    console.log(`    ⚠️ ${consecutiveHardDays} consecutive hard days - adding 2% reduction`);
+    console.log(`    ${consecutiveHardDays} consecutive hard days - adding 2% reduction`);
   }
 
   // Adjust based on volume spike
   if (volumeSpike > 0.15) {
     reductionPercent -= 3; // Additional 3% reduction for >15% spike
-    console.log(`    ⚠️ Volume spike ${(volumeSpike * 100).toFixed(0)}% - adding 3% reduction`);
+    console.log(`    Volume spike ${(volumeSpike * 100).toFixed(0)}% - adding 3% reduction`);
   } else if (volumeSpike > 0.10) {
     reductionPercent -= 2; // Additional 2% reduction for >10% spike
-    console.log(`    ⚠️ Volume spike ${(volumeSpike * 100).toFixed(0)}% - adding 2% reduction`);
+    console.log(`    Volume spike ${(volumeSpike * 100).toFixed(0)}% - adding 2% reduction`);
   }
 
   // Cap maximum reduction at 20%
@@ -641,7 +641,7 @@ function generateMultiFactorReasoning(
   // Add training load summary if available
   let loadSummary = '';
   if (loadMetrics && loadMetrics.recommendations.length > 0) {
-    loadSummary = `\n\n📊 Training Load Insight: ${loadMetrics.recommendations[0]}`;
+    loadSummary = `\n\nTraining Load Insight: ${loadMetrics.recommendations[0]}`;
   }
 
   const actionWord = isIncrease ? 'increasing' : 'reducing';
@@ -672,7 +672,7 @@ function generateRecoveryWeekRecommendation(
       currentWeek: performance,
     },
     recommendation: {
-      reasoning: `⚠️ You've reduced volume 3 weeks in a row. This pattern suggests you may need to reassess your training plan or consult a coach. Instead of another reduction, consider taking a full recovery week (50% volume, all easy pace) or scheduling a coach consultation to evaluate your training approach.`,
+      reasoning: `You've reduced volume 3 weeks in a row. This pattern suggests you may need to reassess your training plan or consult a coach. Instead of another reduction, consider taking a full recovery week (50% volume, all easy pace) or scheduling a coach consultation to evaluate your training approach.`,
       nextWeekAdjustment: {
         originalMiles: nextWeek.originalTotalMiles || nextWeek.totalMiles,
         adjustedMiles: (nextWeek.originalTotalMiles || nextWeek.totalMiles) * 0.5, // 50% recovery week
@@ -713,7 +713,7 @@ function generateRaceWeekGuidance(
       currentWeek: performance,
     },
     recommendation: {
-      reasoning: `🏁 Your ${nextWeek.raceDetails?.distance} race is this week! Focus on staying fresh and maintaining confidence. Trust your training - you're ready.`,
+      reasoning: `Your ${nextWeek.raceDetails?.distance} race is this week! Focus on staying fresh and maintaining confidence. Trust your training - you're ready.`,
       nextWeekAdjustment: {
         originalMiles: nextWeek.totalMiles,
         adjustedMiles: nextWeek.totalMiles, // No reduction
@@ -812,7 +812,7 @@ export function applyRecommendation(
   matchedWorkouts: MatchedWorkoutData[]
 ): { updatedCurrentWeek: WeekType; updatedNextWeek: WeekType } {
 
-  console.log(`\n💾 [applyRecommendation] Applying recommendation ${recommendation.id}...`);
+  console.log(`\n[applyRecommendation] Applying recommendation ${recommendation.id}...`);
 
   // Update current week with actual data from Strava
   const updatedCurrentWeek: WeekType = {

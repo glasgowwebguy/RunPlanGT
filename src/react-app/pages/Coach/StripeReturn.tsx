@@ -103,7 +103,7 @@ export default function StripeReturn() {
             <CheckCircle className="w-12 h-12 text-white" />
           </div>
           <h2 className="text-3xl font-bold text-white mb-4">
-            Setup Complete! 🎉
+            Setup Complete!
           </h2>
           <p className="text-slate-300 mb-6">
             Your Stripe Connect account has been successfully set up. Your

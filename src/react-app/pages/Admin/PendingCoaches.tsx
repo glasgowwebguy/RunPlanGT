@@ -94,9 +94,9 @@ export default function PendingCoaches() {
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    // ⚠️ This is a client-side gate only, NOT real security: anyone can read the
+    // This is a client-side gate only, NOT real security: anyone can read the
     // bundle. Protect the Worker's /api/admin/* endpoints server-side before
-    // running this in production. 👉 Set VITE_ADMIN_PASSWORD in .env.local.
+    // running this in production. Set VITE_ADMIN_PASSWORD in .env.local.
     const adminPassword = import.meta.env.VITE_ADMIN_PASSWORD;
     if (adminPassword && password === adminPassword) {
       setIsAuthenticated(true);
@@ -295,7 +295,7 @@ export default function PendingCoaches() {
         loadPendingCoaches();
       } else {
         alert(
-          "⚠️ Stripe account still incomplete. Coach needs to finish onboarding."
+          "Stripe account still incomplete. Coach needs to finish onboarding."
         );
       }
     } catch (error) {
@@ -481,8 +481,8 @@ export default function PendingCoaches() {
                   }`}
                 >
                   {trialMode
-                    ? "🎁 Free Trial Mode Active"
-                    : "💳 Paid Subscription Mode"}
+                    ? "Free Trial Mode Active"
+                    : "Paid Subscription Mode"}
                 </h3>
                 <p
                   className={`text-sm ${
@@ -579,10 +579,10 @@ export default function PendingCoaches() {
                             }`}
                           >
                             {coach.subscriptionStatus === "trial"
-                              ? "🎁 Free Trial"
+                              ? "Free Trial"
                               : coach.hasPaidSubscription
                               ? "✓ Paid"
-                              : "⚠ Pending Payment"}
+                              : "Pending Payment"}
                           </div>
                         </div>
                         {coach.subscriptionStatus !== "trial" &&
@@ -893,7 +893,7 @@ export default function PendingCoaches() {
                       <div className="mt-4 p-3 bg-blue-900 border border-blue-700 rounded-lg">
                         <p className="text-blue-200 text-sm flex items-center gap-2">
                           <AlertCircle className="w-4 h-4" />
-                          ℹ️ Coach will pay £{getSubscriptionPrice()}{" "}
+                          Coach will pay £{getSubscriptionPrice()}{" "}
                           subscription after approval
                         </p>
                       </div>

@@ -173,19 +173,19 @@ export function calculateTrainingLoad(
     }
   } else if (acwr <= 1.5) {
     injuryRisk = 'high';
-    recommendations.push('⚠️ High training load ratio - consider reducing volume');
+    recommendations.push('High training load ratio - consider reducing volume');
   } else {
     injuryRisk = 'very-high';
-    recommendations.push('🚨 Very high training load - risk of overtraining injury');
+    recommendations.push('Very high training load - risk of overtraining injury');
   }
 
   // Add TSB-based recommendations
   if (isSeverelyFatigued) {
     // Upgrade injury risk when severely fatigued
     injuryRisk = injuryRisk === 'very-high' ? 'very-high' : 'high';
-    recommendations.unshift('🚨 Severely fatigued (TSB: ' + tsb.toFixed(0) + ') - recovery week required');
+    recommendations.unshift('Severely fatigued (TSB: ' + tsb.toFixed(0) + ') - recovery week required');
   } else if (isFatigued) {
-    recommendations.push('⚠️ Fatigued - reduce training volume this week');
+    recommendations.push('Fatigued - reduce training volume this week');
   } else if (tsb > 20) {
     recommendations.push('Very fresh - good time for high-intensity training');
   } else if (tsb > 5) {

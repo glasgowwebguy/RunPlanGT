@@ -87,7 +87,7 @@ export function extractActivityFeatures(
     ? calculateIntensityFactor(activity.average_heartrate, userMaxHR, userRestingHR)
     : estimateIntensityFromPace(averagePacePerMile);
 
-  // ✨ NEW: Calculate zone-based TRIMP
+  // NEW: Calculate zone-based TRIMP
   let trimp = 0;
   let trimpMethod: 'stream' | 'average' | 'estimated' | 'none' = 'none';
 

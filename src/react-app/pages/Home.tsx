@@ -299,7 +299,7 @@ export default function Home() {
               <br />
               <br />
               Donations are welcome to support ongoing development and keep
-              RunPlan free for the running community. ☕
+              RunPlan free for the running community.
             </p>
             <br />
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
@@ -327,7 +327,7 @@ export default function Home() {
 
           <div className="card-gradient rounded-2xl p-6 border-2 border-yellow-500/30">
             <h4 className="text-lg font-semibold mb-3 text-yellow-400">
-              ⚠️ Disclaimer
+              Disclaimer
             </h4>
             <p className="text-sm text-secondary leading-relaxed">
               This training plan is for guidance only and does not account for

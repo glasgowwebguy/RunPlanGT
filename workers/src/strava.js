@@ -1,13 +1,13 @@
 // Strava API Integration for RunPlan Adaptive Training
 // Handles OAuth, token management, and activity syncing
 
-// 👉 Your Strava API app's Client ID is read from env.STRAVA_CLIENT_ID
+// Your Strava API app's Client ID is read from env.STRAVA_CLIENT_ID
 //    (a [vars] entry in wrangler config; see wrangler.jsonc.example).
 const STRAVA_API_BASE = "https://www.strava.com/api/v3";
 const STRAVA_AUTH_URL = "https://www.strava.com/oauth";
 
 // Main Firebase project for Strava tokens (public feature for runners).
-// 👉 Set env.FIREBASE_MAIN_PROJECT_ID (.dev.vars / wrangler vars).
+// Set env.FIREBASE_MAIN_PROJECT_ID (.dev.vars / wrangler vars).
 // Note: the coach dashboard project (COACH_FIREBASE_PROJECT_ID) is ONLY for coach authentication.
 
 /**

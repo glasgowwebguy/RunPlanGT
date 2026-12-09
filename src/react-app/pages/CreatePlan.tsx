@@ -469,7 +469,7 @@ export default function CreatePlan() {
     // Check for inappropriate content in plan name
     if (containsInappropriateContent(formData.name)) {
       alert(
-        "⚠️ Your plan name contains inappropriate language. Please use a different name."
+        "Your plan name contains inappropriate language. Please use a different name."
       );
       return;
     }

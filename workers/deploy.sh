@@ -36,7 +36,7 @@ if ! command -v wrangler &> /dev/null; then
 fi
 
 # Check if logged in to Cloudflare
-echo -e "${BLUE}🔐 Checking Cloudflare authentication...${NC}"
+echo -e "${BLUE}Checking Cloudflare authentication...${NC}"
 if ! wrangler whoami &> /dev/null; then
     echo -e "${RED}❌ Error: Not logged in to Cloudflare${NC}"
     echo -e "${YELLOW}Login with: wrangler login${NC}"
@@ -50,7 +50,7 @@ echo ""
 # Optional: Check for uncommitted changes (if using git)
 if command -v git &> /dev/null && [ -d "../.git" ]; then
     if ! git diff-index --quiet HEAD -- 2>/dev/null; then
-        echo -e "${YELLOW}⚠️  Warning: You have uncommitted changes${NC}"
+        echo -e "${YELLOW} Warning: You have uncommitted changes${NC}"
         read -p "Continue anyway? (y/n) " -n 1 -r
         echo
         if [[ ! $REPLY =~ ^[Yy]$ ]]; then
@@ -62,7 +62,7 @@ fi
 
 # Check for required environment variables in .dev.vars
 if [ ! -f ".dev.vars" ]; then
-    echo -e "${YELLOW}⚠️  Warning: .dev.vars file not found${NC}"
+    echo -e "${YELLOW} Warning: .dev.vars file not found${NC}"
     echo -e "${YELLOW}Make sure secrets are configured in production${NC}"
     echo ""
 else
@@ -72,17 +72,17 @@ fi
 
 # Optional: Run type check if available
 if [ -f "../tsconfig.json" ]; then
-    echo -e "${BLUE}🔍 Running TypeScript type check...${NC}"
+    echo -e "${BLUE}Running TypeScript type check...${NC}"
     if npm run --silent check &> /dev/null; then
         echo -e "${GREEN}✅ Type check passed${NC}"
     else
-        echo -e "${YELLOW}⚠️  Type check not available or failed${NC}"
+        echo -e "${YELLOW} Type check not available or failed${NC}"
     fi
     echo ""
 fi
 
 # Show what will be deployed
-echo -e "${BLUE}📦 Deployment Configuration:${NC}"
+echo -e "${BLUE}Deployment Configuration:${NC}"
 echo -e "   Worker Name: ${GREEN}runplan-api${NC}"
 echo -e "   Environment: ${GREEN}production${NC}"
 echo -e "   Route: ${GREEN}https://runplan.run/api/*${NC}"
@@ -100,7 +100,7 @@ fi
 
 # Deploy the worker
 echo ""
-echo -e "${BLUE}🚀 Deploying worker to Cloudflare...${NC}"
+echo -e "${BLUE}Deploying worker to Cloudflare...${NC}"
 echo ""
 
 if wrangler deploy; then
@@ -109,23 +109,23 @@ if wrangler deploy; then
     echo -e "${GREEN}✅ Deployment successful!${NC}"
     echo -e "${GREEN}━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━${NC}"
     echo ""
-    echo -e "${BLUE}📊 Deployment Info:${NC}"
+    echo -e "${BLUE}Deployment Info:${NC}"
     echo -e "   URL: ${GREEN}https://runplan.run${NC}"
     echo -e "   API: ${GREEN}https://runplan.run/api/health${NC}"
     echo ""
-    echo -e "${BLUE}🔍 Next Steps:${NC}"
+    echo -e "${BLUE}Next Steps:${NC}"
     echo -e "   1. Test API endpoint: ${YELLOW}curl https://runplan.run/api/health${NC}"
     echo -e "   2. Monitor logs: ${YELLOW}wrangler tail${NC}"
     echo -e "   3. View dashboard: ${YELLOW}https://dash.cloudflare.com${NC}"
     echo ""
 
     # Optional: Test the health endpoint
-    echo -e "${BLUE}🏥 Testing health endpoint...${NC}"
+    echo -e "${BLUE}Testing health endpoint...${NC}"
     sleep 2  # Wait for deployment to propagate
     if curl -f -s "https://runplan.run/api/health" > /dev/null 2>&1; then
         echo -e "${GREEN}✅ Health check passed${NC}"
     else
-        echo -e "${YELLOW}⚠️  Health check failed (may need a moment to propagate)${NC}"
+        echo -e "${YELLOW} Health check failed (may need a moment to propagate)${NC}"
     fi
     echo ""
 

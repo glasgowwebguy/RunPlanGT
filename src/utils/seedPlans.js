@@ -452,7 +452,7 @@ async function seedPlans() {
 
     console.log(`\nTotal votes: ${totalVotes}`);
     console.log(`Total downloads: ${totalDownloads}`);
-    console.log("\n🎉 Seeding complete! Check your Firebase Console.");
+    console.log("\nSeeding complete! Check your Firebase Console.");
   } catch (error) {
     console.error("❌ Error seeding plans:", error);
   } finally {

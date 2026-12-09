@@ -1,10 +1,10 @@
 # Training Load Analysis - Quick Reference Guide
 
-**✨ NEW (November 2025)**: RunPlan now uses **zone-based TRIMP** (Training Impulse) from Strava heart rate streams for accurate training load calculation. No resting heart rate required!
+**NEW (November 2025)**: RunPlan now uses **zone-based TRIMP** (Training Impulse) from Strava heart rate streams for accurate training load calculation. No resting heart rate required!
 
 ---
 
-## 🎯 What Days/Weeks Are Used in Calculations?
+## What Days/Weeks Are Used in Calculations?
 
 ### **ATL (Acute Training Load) - 7-Day Window**
 ```
@@ -73,18 +73,18 @@ Notice: Even workouts from 6 weeks ago still contribute (slowly fading)
 
 ---
 
-## 📊 The 4 Key Metrics - At a Glance
+## The 4 Key Metrics - At a Glance
 
 | Metric | What It Measures | Time Window | Your Value | Status |
 |--------|------------------|-------------|------------|--------|
-| **ATL** | Recent training stress (Fatigue) | **Last 7 days** | **110.3** | 🚨 Very High |
+| **ATL** | Recent training stress (Fatigue) | **Last 7 days** | **110.3** | Very High |
 | **CTL** | Long-term fitness base | **Last 42 days** | **44.3** | ✅ Moderate |
-| **TSB** | Freshness (CTL - ATL) | Calculated | **-66.0** | 🚨 Severely Overreached |
-| **ACWR** | Injury risk (ATL ÷ CTL) | Calculated | **2.49** | 🚨 Very High Risk |
+| **TSB** | Freshness (CTL - ATL) | Calculated | **-66.0** | Severely Overreached |
+| **ACWR** | Injury risk (ATL ÷ CTL) | Calculated | **2.49** | Very High Risk |
 
 ---
 
-## 🎯 What Your Numbers Mean
+## What Your Numbers Mean
 
 ### **ATL: 110.3** (Acute Training Load - Past 7 Days)
 ```
@@ -92,7 +92,7 @@ Range Guide:
 0-50    = Low (recovery week)
 50-100  = Moderate (normal training)
 100-150 = High (building fitness)
-150+    = Very High (⚠️ overtraining risk)
+150+    = Very High (overtraining risk)
 
 Your Status: HIGH - You trained hard this past week
 ```
@@ -111,14 +111,14 @@ Your Status: RECREATIONAL - Moderate fitness base
 ### **TSB: -66.0** (Training Stress Balance)
 ```
 Range Guide:
-+20 to +30  = Very Fresh (race-ready) 🏁
++20 to +30  = Very Fresh (race-ready)
 +10 to +20  = Fresh (good for hard workouts) ✅
 +5 to +10   = Slightly Fresh ✅
 -10 to +5   = Balanced (ideal for training) ✅
--10 to -20  = Fatigued (normal training fatigue) ⚠️
--20 to -30  = Very Fatigued (recovery needed) ⚠️
--30 to -50  = Severely Fatigued (OVERREACHING) 🚨
--50 or lower = DANGER ZONE (overtraining) 🚨🚨
+-10 to -20  = Fatigued (normal training fatigue)
+-20 to -30  = Very Fatigued (recovery needed)
+-30 to -50  = Severely Fatigued (OVERREACHING)
+-50 or lower = DANGER ZONE (overtraining)
 
 Your Status: -66 = SEVERELY OVERREACHED
 Action: Immediate recovery required
@@ -130,9 +130,9 @@ Range Guide:
 0.0-0.5  = Very Low (detraining)
 0.5-0.8  = Low (under-training, can increase)
 0.8-1.3  = ✅ SWEET SPOT (optimal training)
-1.3-1.5  = Moderate Risk (⚠️ pushing hard)
-1.5-2.0  = High Risk (🚨 2-4x injury risk)
-2.0+     = Very High Risk (🚨 5-8x injury risk)
+1.3-1.5  = Moderate Risk (pushing hard)
+1.5-2.0  = High Risk (2-4x injury risk)
+2.0+     = Very High Risk (5-8x injury risk)
 
 Your Status: 2.49 = VERY HIGH RISK
 Injury Risk: 5-8x higher than normal
@@ -141,7 +141,7 @@ Action: Reduce volume immediately
 
 ---
 
-## 🚨 Your Situation Summary
+## Your Situation Summary
 
 ### **The Problem:**
 ```
@@ -159,11 +159,11 @@ Result: TSB -66 (severe fatigue) + ACWR 2.49 (very high injury risk)
 - ❌ Classic "too much, too soon" scenario
 
 ### **The Risk:**
-- 🚨 **80-90% chance of injury** in next 2-4 weeks if you continue
-- 🚨 Possible injuries: stress fractures, tendinitis, muscle strains
-- 🚨 Performance decline (too fatigued to run well)
-- 🚨 Immune suppression (getting sick)
-- 🚨 Mental burnout
+- **80-90% chance of injury** in next 2-4 weeks if you continue
+- Possible injuries: stress fractures, tendinitis, muscle strains
+- Performance decline (too fatigued to run well)
+- Immune suppression (getting sick)
+- Mental burnout
 
 ---
 
@@ -224,7 +224,7 @@ Target by end of week:
 
 ---
 
-## 📊 Daily Monitoring
+## Daily Monitoring
 
 ### **Every Morning (Before Getting Out of Bed):**
 
@@ -256,30 +256,30 @@ Score < 30 = REST DAY
 
 ---
 
-## ⚠️ Warning Signs - STOP Training If:
+## Warning Signs - STOP Training If:
 
 ### **Physical:**
-- 🚨 Resting HR elevated 10+ bpm for 3+ days
-- 🚨 Persistent muscle soreness (3+ days)
-- 🚨 Recurring pain in same spot
-- 🚨 Extreme fatigue that doesn't improve
+- Resting HR elevated 10+ bpm for 3+ days
+- Persistent muscle soreness (3+ days)
+- Recurring pain in same spot
+- Extreme fatigue that doesn't improve
 
 ### **Mental:**
-- 🚨 Complete loss of motivation
-- 🚨 Dreading workouts
-- 🚨 Irritability, mood swings
-- 🚨 Poor sleep despite fatigue
+- Complete loss of motivation
+- Dreading workouts
+- Irritability, mood swings
+- Poor sleep despite fatigue
 
 ### **Performance:**
-- 🚨 Cannot complete easy runs
-- 🚨 Paces that felt easy now feel hard
-- 🚨 Not recovering between workouts
+- Cannot complete easy runs
+- Paces that felt easy now feel hard
+- Not recovering between workouts
 
 **If you see 3+ warning signs → See a sports medicine doctor**
 
 ---
 
-## 🎯 The Golden Rules (Prevent Future Overtraining)
+## The Golden Rules (Prevent Future Overtraining)
 
 ### **Rule 1: The 10% Rule**
 ```
@@ -310,7 +310,7 @@ Week 4: 60-70% (recovery week) ← CRITICAL
 Too Low (<0.8):  Increase training 5-10%
 Sweet Spot:      Continue as planned ✅
 Too High (>1.3): Reduce by 10-20% or take rest day
-Dangerous (>1.5): Recovery week needed 🚨
+Dangerous (>1.5): Recovery week needed
 ```
 
 ### **Rule 4: Respect Negative TSB**
@@ -325,7 +325,7 @@ TSB < -30:      DANGER - immediate rest required
 
 ---
 
-## 📅 Example Training Week Breakdown
+## Example Training Week Breakdown
 
 ### **How ATL/CTL Change Day-by-Day:**
 
@@ -355,7 +355,7 @@ TSB < -30:      DANGER - immediate rest required
 
 ---
 
-## 🔍 Quick Interpretation Chart
+## Quick Interpretation Chart
 
 ### **"Is My Training Load Safe?"**
 
@@ -369,13 +369,13 @@ Check Your ACWR:
 │ ACWR 0.8-1.3   │ ✅ SWEET SPOT                  │
 │                │ Action: Continue current plan  │
 ├─────────────────────────────────────────────────┤
-│ ACWR 1.3-1.5   │ ⚠️ Moderate risk               │
+│ ACWR 1.3-1.5   │ Moderate risk               │
 │                │ Action: Monitor closely        │
 ├─────────────────────────────────────────────────┤
-│ ACWR 1.5-2.0   │ 🚨 High risk (2-4x injury)     │
+│ ACWR 1.5-2.0   │ High risk (2-4x injury)     │
 │                │ Action: Reduce 20-30%          │
 ├─────────────────────────────────────────────────┤
-│ ACWR > 2.0     │ 🚨 Very high (5-8x injury)     │
+│ ACWR > 2.0     │ Very high (5-8x injury)     │
 │ (YOU ARE HERE) │ Action: RECOVERY WEEK NOW      │
 └─────────────────────────────────────────────────┘
 
@@ -384,7 +384,7 @@ Your ACWR: 2.49 → IMMEDIATE ACTION REQUIRED
 
 ---
 
-## 📱 Quick Decision Tree
+## Quick Decision Tree
 
 ### **"Should I Run Today?"**
 
@@ -398,10 +398,10 @@ Check Resting HR
 │  Check TSB
 │  │
 │  ├─ TSB > -20 → ✅ Normal training
-│  ├─ TSB -20 to -30 → ⚠️ Easy run only
-│  └─ TSB < -30 → 🚨 REST or very easy
+│  ├─ TSB -20 to -30 → Easy run only
+│  └─ TSB < -30 → REST or very easy
 │
-└─ Elevated (8+ bpm) → 🚨 REST DAY
+└─ Elevated (8+ bpm) → REST DAY
    ↓
    Check Wellness Score
    │
@@ -415,12 +415,12 @@ Resting HR: [Check yours]
 TSB: -66.0 (< -30)
 ACWR: 2.49 (> 2.0)
 
-Decision: 🚨 REST for 2-3 days, then very easy runs only
+Decision: REST for 2-3 days, then very easy runs only
 ```
 
 ---
 
-## 🎯 Recovery Timeline
+## Recovery Timeline
 
 ### **What to Expect:**
 
@@ -436,7 +436,7 @@ Metrics:    ATL dropping fast, TSB improving
 **Week 2:**
 ```
 Feeling:    Much better, wanting to run more
-Caution:    ⚠️ Don't increase too fast!
+Caution:    Don't increase too fast!
 Metrics:    TSB around -20 to -30
 
 Action:     Stick to easy runs, resist temptation
@@ -458,7 +458,7 @@ Action:     Resume normal training
 
 ---
 
-## 📊 Benchmark Values by Runner Type
+## Benchmark Values by Runner Type
 
 ### **CTL (Fitness) Benchmarks:**
 
@@ -489,7 +489,7 @@ CTL 70 → Max sustainable: 55-65 miles/week
 
 ---
 
-## 🏃‍♂️ Long-Term Building Strategy
+## Long-Term Building Strategy
 
 ### **Goal: Safely Increase CTL from 44 → 60 (Over 8-12 Weeks)**
 
@@ -524,7 +524,7 @@ ACWR:   0.8-1.2
 
 ---
 
-## ❓ Quick FAQs
+## Quick FAQs
 
 **Q: How long to recover from TSB -66?**
 A: 3-6 weeks of reduced training. Week 1-2: rest/easy, Week 3-4: light training, Week 5-6: normal.
@@ -543,24 +543,24 @@ A: Yes! Check RHR and TSB every morning. Adjust training based on metrics.
 
 ---
 
-## 📞 When to Get Professional Help
+## When to Get Professional Help
 
 **See a Doctor if:**
-- 🚨 TSB < -50 for 2+ weeks with no improvement
-- 🚨 Resting HR elevated >10 bpm for 5+ days
-- 🚨 Persistent pain/injuries
-- 🚨 Extreme fatigue despite rest
-- 🚨 Frequent illness
+- TSB < -50 for 2+ weeks with no improvement
+- Resting HR elevated >10 bpm for 5+ days
+- Persistent pain/injuries
+- Extreme fatigue despite rest
+- Frequent illness
 
 **See a Running Coach if:**
-- ⚠️ You regularly exceed safe ACWR
-- ⚠️ You don't know how to structure training
-- ⚠️ You want personalized guidance
-- ⚠️ You have specific race goals
+- You regularly exceed safe ACWR
+- You don't know how to structure training
+- You want personalized guidance
+- You have specific race goals
 
 ---
 
-## 🎯 Your Checklist for Today
+## Your Checklist for Today
 
 **Immediate Actions:**
 ```
@@ -584,7 +584,7 @@ A: Yes! Check RHR and TSB every morning. Adjust training based on metrics.
 
 ---
 
-## 📚 Key Resources
+## Key Resources
 
 **For More Detail:**
 - Read full guide: `TRAINING_LOAD_GUIDE.md`
@@ -598,7 +598,7 @@ A: Yes! Check RHR and TSB every morning. Adjust training based on metrics.
 
 ---
 
-## 💪 Final Message
+## Final Message
 
 **Your Current Metrics:**
 ```
@@ -622,7 +622,7 @@ ACWR: 2.49  → DANGER (5-8x injury risk)
 **Remember:**
 > "Training stress only builds fitness when paired with adequate recovery. Right now, you need recovery more than training."
 
-**You've got this! Take the recovery seriously and you'll come back stronger. 💪**
+**You've got this! Take the recovery seriously and you'll come back stronger.**
 
 ---
 

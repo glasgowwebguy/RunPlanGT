@@ -39,7 +39,7 @@ interface WeeklySummaryCardProps {
   onShowRecommendation?: () => void; // Callback to show recommendation modal
   recommendationType?: 'increase' | 'decrease' | 'maintain' | 'warning' | null;
   recommendationMessage?: string;
-  matchedWorkouts?: MatchedWorkout[]; // ✨ Matched workouts for accurate completion calculation
+  matchedWorkouts?: MatchedWorkout[]; // Matched workouts for accurate completion calculation
 }
 
 export default function WeeklySummaryCard({
@@ -66,7 +66,7 @@ export default function WeeklySummaryCard({
   }
 
   // Calculate statistics
-  // ✨ FIX: Use matchedWorkouts to count ONLY completed planned workouts (exclude rest day bonus activities)
+  // FIX: Use matchedWorkouts to count ONLY completed planned workouts (exclude rest day bonus activities)
   const completedWorkouts = matchedWorkouts.length > 0
     ? matchedWorkouts.filter(mw => {
         // Count as completed if:
@@ -167,7 +167,7 @@ export default function WeeklySummaryCard({
         <div className="flex items-center gap-2">
           <Activity className="w-5 h-5 text-green-600 dark:text-green-400" />
           <h3 className="text-lg font-bold text-green-800 dark:text-green-200">
-            📊 Week {weekNumber} Summary
+            Week {weekNumber} Summary
           </h3>
         </div>
         <div className="flex items-center gap-3">

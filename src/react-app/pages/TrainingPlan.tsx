@@ -55,7 +55,7 @@ import { getApiBaseUrl } from "../utils/apiConfig";
  * @returns true if activity date (ignoring time) falls within week range
  */
 function isActivityInWeek(activity: any, weekStart: string, weekEnd: string): boolean {
-  // ⭐ FIX: Use start_date_local (athlete's timezone) instead of start_date (UTC)
+  // FIX: Use start_date_local (athlete's timezone) instead of start_date (UTC)
   // This prevents activities from appearing on wrong day due to timezone offset
   const activityStartDate = activity.start_date_local || activity.start_date;
 
@@ -151,10 +151,10 @@ export default function TrainingPlan() {
     handleDismissRecommendation,
     handleDismissSuccess,
   } = useAdaptiveRecommendations({
-    planId: trainingPlan?.id || 'default-plan', // ✨ Use plan ID for localStorage keys
+    planId: trainingPlan?.id || 'default-plan', // Use plan ID for localStorage keys
     currentWeek: selectedWeekData, // Use live-synced version
     nextWeek: nextWeekData, // Use live-synced version
-    allWeeks: (liveSyncedPlan || trainingPlan)?.weeks || [], // ✨ Pass all weeks to determine current week
+    allWeeks: (liveSyncedPlan || trainingPlan)?.weeks || [], // Pass all weeks to determine current week
     stravaActivities: stravaActivities,
     onApplyRecommendation: (updatedCurrentWeek, updatedNextWeek) => {
       if (!liveSyncedPlan) {
@@ -162,9 +162,9 @@ export default function TrainingPlan() {
         return;
       }
 
-      console.log(`💾 TrainingPlan: Saving live-synced current week ${updatedCurrentWeek.weekNumber} and adjusted next week ${updatedNextWeek.weekNumber}`);
-      console.log(`💾 Current week total: ${updatedCurrentWeek.totalMiles}mi (live-synced)`);
-      console.log(`💾 Next week new total: ${updatedNextWeek.totalMiles}mi (adjusted)`);
+      console.log(`TrainingPlan: Saving live-synced current week ${updatedCurrentWeek.weekNumber} and adjusted next week ${updatedNextWeek.weekNumber}`);
+      console.log(`Current week total: ${updatedCurrentWeek.totalMiles}mi (live-synced)`);
+      console.log(`Next week new total: ${updatedNextWeek.totalMiles}mi (adjusted)`);
 
       // Use liveSyncedPlan as base to preserve all live updates across all weeks
       const updatedWeeks = liveSyncedPlan.weeks.map(week => {
@@ -180,7 +180,7 @@ export default function TrainingPlan() {
       });
 
       const updatedPlan = { ...liveSyncedPlan, weeks: updatedWeeks };
-      console.log(`💾 Saving updated plan to localStorage...`);
+      console.log(`Saving updated plan to localStorage...`);
       saveTrainingPlan(updatedPlan);
       console.log(`✅ Plan saved successfully!`);
     },
@@ -256,24 +256,24 @@ export default function TrainingPlan() {
     }
   }, [trainingPlan, navigate]);
 
-  // ✨ Fetch Strava activities for ENTIRE training plan (not just selected week)
+  // Fetch Strava activities for ENTIRE training plan (not just selected week)
   useEffect(() => {
     const fetchAllActivities = async () => {
       // ✅ Guard: Wait for auth
       if (authLoading) {
-        console.log("⏳ [All Activities] Waiting for auth...");
+        console.log("[All Activities] Waiting for auth...");
         return;
       }
 
       // ✅ Guard: Check authenticated user
       if (!user?.uid) {
-        console.log("🚫 [All Activities] No authenticated user");
+        console.log("[All Activities] No authenticated user");
         return;
       }
 
       // ✅ Guard: Check Strava connection
       if (!isStravaConnected) {
-        console.log("🚫 [All Activities] Strava not connected");
+        console.log("[All Activities] Strava not connected");
         return;
       }
 
@@ -282,7 +282,7 @@ export default function TrainingPlan() {
       }
 
       try {
-        // ✨ FIX: Fetch activities for Training Load (last 42 days) AND plan period
+        // FIX: Fetch activities for Training Load (last 42 days) AND plan period
         const today = new Date();
         const planStart = new Date(trainingPlan.weeks[0].startDate);
         const planEnd = new Date(trainingPlan.weeks[trainingPlan.weeks.length - 1].endDate);
@@ -300,11 +300,11 @@ export default function TrainingPlan() {
 
         // Skip fetch if the result would be an empty range (shouldn't happen now)
         if (fetchStart > fetchEnd) {
-          console.log("⚠️ [All Activities] No historical data to fetch yet");
+          console.log("[All Activities] No historical data to fetch yet");
           return;
         }
 
-        console.log(`📡 [All Activities] Fetching activities: ${fetchStart.toISOString().split('T')[0]} to ${fetchEnd.toISOString().split('T')[0]} (includes 42-day history for Training Load)`);
+        console.log(`[All Activities] Fetching activities: ${fetchStart.toISOString().split('T')[0]} to ${fetchEnd.toISOString().split('T')[0]} (includes 42-day history for Training Load)`);
 
         const response = await fetch(
           `${getApiBaseUrl()}/api/strava/sync`,
@@ -337,9 +337,9 @@ export default function TrainingPlan() {
     };
 
     fetchAllActivities();
-  }, [isStravaConnected, trainingPlan, user?.uid, authLoading]); // ✨ Removed selectedWeek dependency
+  }, [isStravaConnected, trainingPlan, user?.uid, authLoading]); // Removed selectedWeek dependency
 
-  // 📊 Calculate and save baseline when Strava activities are loaded
+  // Calculate and save baseline when Strava activities are loaded
   useEffect(() => {
     const calculateAndSaveBaseline = async () => {
       if (!isStravaConnected || !user?.uid || stravaActivities.length === 0) {
@@ -354,7 +354,7 @@ export default function TrainingPlan() {
       if (lastCalculated && existingBaseline) {
         const daysSince = (Date.now() - new Date(lastCalculated).getTime()) / (1000 * 60 * 60 * 24);
         if (daysSince < 14) {
-          console.log('📊 Baseline still fresh, skipping calculation');
+          console.log('Baseline still fresh, skipping calculation');
           return;
         }
       }
@@ -362,12 +362,12 @@ export default function TrainingPlan() {
       // Calculate baseline from activities
       const runActivities = stravaActivities.filter((a: any) => a.type === 'Run');
       if (runActivities.length < 10) {
-        console.log('📊 Not enough activities yet for baseline (need 10+)');
+        console.log('Not enough activities yet for baseline (need 10+)');
         return;
       }
 
       try {
-        console.log(`📊 Calculating baseline from ${runActivities.length} activities...`);
+        console.log(`Calculating baseline from ${runActivities.length} activities...`);
         const baseline = await calculateBaseline(runActivities, user.uid, 12);
         saveBaseline(baseline); // ✅ Save to localStorage so it persists
         console.log(`✅ Baseline calculated and saved: ${baseline.avgWeeklyMiles.toFixed(1)} mi/week, ${baseline.fitnessLevel} level`);
@@ -379,11 +379,11 @@ export default function TrainingPlan() {
     calculateAndSaveBaseline();
   }, [stravaActivities, isStravaConnected, user?.uid]);
 
-  // 🔐 AUTH LISTENER - Initialize user state before any Strava operations
+  // AUTH LISTENER - Initialize user state before any Strava operations
   useEffect(() => {
-    console.log("🔐 [TrainingPlan] Setting up auth listener...");
+    console.log("[TrainingPlan] Setting up auth listener...");
     const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      console.log("🔐 [TrainingPlan] Auth state changed:", currentUser?.uid || "no user");
+      console.log("[TrainingPlan] Auth state changed:", currentUser?.uid || "no user");
       setUser(currentUser);
       setAuthLoading(false);
     });
@@ -404,24 +404,24 @@ export default function TrainingPlan() {
     const checkStravaStatus = async () => {
       // ✅ Wait for auth to be ready
       if (authLoading) {
-        console.log("⏳ [Strava Status Check] Waiting for auth to initialize...");
+        console.log("[Strava Status Check] Waiting for auth to initialize...");
         return;
       }
 
       if (!user?.uid) {
-        console.log("🚫 [Strava Status Check] No authenticated user, skipping check");
+        console.log("[Strava Status Check] No authenticated user, skipping check");
         return;
       }
 
       // ✅ Check cache - only fetch if cache expired
       const now = Date.now();
       if (now - lastCheckTime < CHECK_INTERVAL) {
-        console.log(`⚡ [Strava Status Check] Using cached result (${Math.round((CHECK_INTERVAL - (now - lastCheckTime)) / 1000)}s remaining)`);
+        console.log(`[Strava Status Check] Using cached result (${Math.round((CHECK_INTERVAL - (now - lastCheckTime)) / 1000)}s remaining)`);
         return;
       }
 
       try {
-        console.log("📡 [Strava Status Check] Fetching status from API...");
+        console.log("[Strava Status Check] Fetching status from API...");
         const response = await fetch(
           `${getApiBaseUrl()}/api/strava/status?userId=${user.uid}`
         );
@@ -806,7 +806,7 @@ export default function TrainingPlan() {
                   className="inline-flex items-center gap-1 hover:bg-gray-700/50 rounded-lg px-2 py-1 transition-colors group"
                   title="Click to edit Max HR"
                 >
-                  <span>❤️ Max HR: {effectiveMaxHR} bpm</span>
+                  <span>Max HR: {effectiveMaxHR} bpm</span>
                   {userMaxHROverride && (
                     <span className="text-xs text-blue-400">(custom)</span>
                   )}
@@ -821,7 +821,7 @@ export default function TrainingPlan() {
             <span className="inline-flex items-center gap-1">
               {isEditingRestingHR ? (
                 <span className="inline-flex items-center gap-1 bg-gray-800/50 rounded-lg px-2 py-1">
-                  <span className="text-sm">💤 Rest HR:</span>
+                  <span className="text-sm">Rest HR:</span>
                   <input
                     type="number"
                     value={tempRestingHR}
@@ -869,7 +869,7 @@ export default function TrainingPlan() {
                   className="inline-flex items-center gap-1 hover:bg-gray-700/50 rounded-lg px-2 py-1 transition-colors group"
                   title="Click to edit Resting HR (used for Karvonen HR zones)"
                 >
-                  <span>💤 Rest HR: {effectiveRestingHR} bpm</span>
+                  <span>Rest HR: {effectiveRestingHR} bpm</span>
                   {userRestingHR && (
                     <span className="text-xs text-blue-400">(custom)</span>
                   )}
@@ -1128,13 +1128,13 @@ export default function TrainingPlan() {
               {/* Max HR info */}
               {userMaxHROverride && (
                 <span>
-                  <span className="text-blue-400">⚙️ Max HR:</span>{" "}
+                  <span className="text-blue-400">Max HR:</span>{" "}
                   <span className="font-bold text-primary">{userMaxHROverride} bpm</span>
                 </span>
               )}
               {isStravaConnected && stravaMaxHR && (
                 <span>
-                  <span className="text-orange-500">📊 Strava Max:</span>{" "}
+                  <span className="text-orange-500">Strava Max:</span>{" "}
                   <span className={`font-bold ${userMaxHROverride ? 'text-secondary' : 'text-primary'}`}>
                     {stravaMaxHR} bpm
                   </span>
@@ -1142,7 +1142,7 @@ export default function TrainingPlan() {
               )}
               {/* Resting HR info */}
               <span>
-                <span className="text-purple-400">💤 Resting HR:</span>{" "}
+                <span className="text-purple-400">Resting HR:</span>{" "}
                 <span className="font-bold text-primary">{effectiveRestingHR} bpm</span>
                 {userRestingHR && <span className="text-xs text-blue-400 ml-1">(custom)</span>}
                 {!userRestingHR && <span className="text-xs text-gray-400 ml-1">(default)</span>}
@@ -1204,7 +1204,7 @@ export default function TrainingPlan() {
                 ? activitiesWithHR.reduce((sum: number, a: any) => sum + a.average_heartrate, 0) / activitiesWithHR.length
                 : undefined;
 
-              // ✨ Calculate zone-based TRIMP
+              // Calculate zone-based TRIMP
               const calculateTRIMP = (activity: any) => {
                 if (!activity.average_heartrate || !effectiveMaxHR) return 0;
                 // Use new zone-based TRIMP calculation
@@ -1286,7 +1286,7 @@ export default function TrainingPlan() {
           {showDebugInfo && (
             <div className="mt-6 p-4 bg-yellow-100 dark:bg-yellow-900/20 rounded-xl border-2 border-yellow-500">
               <h4 className="font-bold text-yellow-900 dark:text-yellow-200 mb-2">
-                🔍 Debug Info
+                Debug Info
               </h4>
               <div className="text-sm space-y-1">
                 <p>

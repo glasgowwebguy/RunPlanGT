@@ -198,7 +198,7 @@ export function generateSimpleTrainingPlan(
         endDate: format(weekEnd, "yyyy-MM-dd"),
         days: finalDays,
         totalMiles: Math.round(totalMiles),
-        originalTotalMiles: Math.round(totalMiles), // ✨ Preserve original template mileage for adaptive adjustments
+        originalTotalMiles: Math.round(totalMiles), // Preserve original template mileage for adaptive adjustments
       };
     }),
   };

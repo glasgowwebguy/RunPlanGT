@@ -69,9 +69,9 @@ export default function WeekDetail({
   const [stravaActivities, setStravaActivities] = useState<any[]>([]);
   const [isStravaConnected, setIsStravaConnected] = useState(false);
 
-  // ✨ FIX: Clear activities when week changes to prevent showing stale data
+  // FIX: Clear activities when week changes to prevent showing stale data
   useEffect(() => {
-    console.log(`📅 Week changed to ${week.weekNumber}, clearing activities`);
+    console.log(`Week changed to ${week.weekNumber}, clearing activities`);
     setStravaActivities([]);
   }, [week.weekNumber]);
 
@@ -133,7 +133,7 @@ export default function WeekDetail({
   ) => {
     let displayName = customName || type;
 
-    // ✨ CRITICAL: Strip any status suffixes that were saved in previous recommendations
+    // CRITICAL: Strip any status suffixes that were saved in previous recommendations
     // This prevents duplicate badges (e.g., "EasyRun (Completed)" + Completed badge)
     displayName = displayName
       .replace(/\s*\(Completed\)\s*$/i, '')
@@ -214,7 +214,7 @@ export default function WeekDetail({
 
       {/* Days Grid */}
       <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-4">
-        {/* 🔍 DAY CARD RENDERING DEBUG */}
+        {/* DAY CARD RENDERING DEBUG */}
         {(() => {
           console.log('\n========== DAY CARD RENDERING ==========');
           console.log(`Rendering week ${week.weekNumber}`);
@@ -249,7 +249,7 @@ export default function WeekDetail({
           const status = matchedWorkout?.status || "planned";
           const actual = matchedWorkout?.actual;
 
-          // ✨ Check if this rest day has a bonus Strava activity
+          // Check if this rest day has a bonus Strava activity
           const isRestDay = !workout || workout.type === "Rest";
           const hasRestDayActivity = isRestDay && actual;
 
@@ -284,7 +284,7 @@ export default function WeekDetail({
                         RACE DAY
                       </div>
                       <div className="text-2xl font-bold text-white mb-2">
-                        🏁
+
                       </div>
                       <div className="text-lg font-bold text-white">
                         Race Day
@@ -370,7 +370,7 @@ export default function WeekDetail({
 
                       {workout.heartRateZone && (
                         <div className="text-xs mb-2 text-yellow-400">
-                          ⚡ {workout.heartRateZone}
+                          {workout.heartRateZone}
                         </div>
                       )}
 
@@ -402,7 +402,7 @@ export default function WeekDetail({
                       )}
                       {workout.workout2.heartRateZone && (
                         <div className="text-xs text-yellow-400">
-                          ⚡ {workout.workout2.heartRateZone}
+                          {workout.workout2.heartRateZone}
                         </div>
                       )}
                       <div className="text-xs text-secondary">
@@ -413,11 +413,11 @@ export default function WeekDetail({
                 </div>
               ) : (
                 <div className="relative">
-                  {/* ✨ Show Strava activity on rest days if it exists */}
+                  {/* Show Strava activity on rest days if it exists */}
                   {hasRestDayActivity && actual && actual.length > 0 ? (
                     <div>
                       <div className="text-center text-secondary text-sm mb-2">
-                        Bonus Activity 🎉
+                        Bonus Activity
                       </div>
                       <div className="text-xs font-semibold text-purple-400 flex items-center gap-1 justify-center mb-2">
                         <CheckCircle className="w-3 h-3" />
@@ -541,7 +541,6 @@ export default function WeekDetail({
         <div className="mt-6">
           <details className="bg-secondary rounded-xl p-4 border border-custom">
             <summary className="cursor-pointer font-medium text-primary hover:text-accent transition-colors flex items-center gap-2">
-              <span className="text-orange-600">🏃</span>
               View Strava Activities for This Week
             </summary>
             <div className="mt-4">

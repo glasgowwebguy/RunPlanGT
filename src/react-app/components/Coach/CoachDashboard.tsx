@@ -36,7 +36,7 @@ export default function CoachDashboard() {
       return;
     }
 
-    console.log("🔐 Setting up real-time listener for coach:", user.uid);
+    console.log("Setting up real-time listener for coach:", user.uid);
 
     // Set up real-time Firestore listener
     const coachDocRef = doc(db, "coaches", user.uid);
@@ -49,9 +49,9 @@ export default function CoachDashboard() {
             id: docSnapshot.id,
             ...docSnapshot.data(),
           };
-          console.log("🔄 Real-time update - Coach data:", data);
-          console.log("📊 Subscription Status:", data.subscriptionStatus);
-          console.log("📅 Trial End Date:", data.trialEndDate);
+          console.log("Real-time update - Coach data:", data);
+          console.log("Subscription Status:", data.subscriptionStatus);
+          console.log("Trial End Date:", data.trialEndDate);
 
           setCoachData(data);
           setLoading(false);
@@ -69,7 +69,7 @@ export default function CoachDashboard() {
 
     // Cleanup listener on unmount
     return () => {
-      console.log("🧹 Cleaning up real-time listener");
+      console.log("Cleaning up real-time listener");
       unsubscribe();
     };
   }, [navigate]);
@@ -142,7 +142,7 @@ export default function CoachDashboard() {
         return;
       }
 
-      console.log("🔐 Opening Stripe Customer Portal for:", coachData.stripeCustomerId);
+      console.log("Opening Stripe Customer Portal for:", coachData.stripeCustomerId);
 
       // Call backend to create portal session
       const response = await fetch(
@@ -356,7 +356,7 @@ export default function CoachDashboard() {
               </div>
               <div>
                 <h3 className="text-yellow-200 font-semibold mb-1">
-                  ⏳ Pending Admin Approval
+                  Pending Admin Approval
                 </h3>
                 <p className="text-yellow-300 text-sm">
                   Your account is under review. You'll be notified once
@@ -503,7 +503,7 @@ export default function CoachDashboard() {
                       </span>
                       <div className="ml-3 flex-1">
                         <p className="text-yellow-300 font-medium">
-                          ⚠️ Subscription Expiring Soon
+                          Subscription Expiring Soon
                         </p>
                         <p className="text-yellow-200 text-sm mt-1">
                           Your subscription expires in <strong>{daysUntilExpiry} {daysUntilExpiry === 1 ? 'day' : 'days'}</strong> on{' '}
@@ -616,7 +616,7 @@ export default function CoachDashboard() {
               <div className="flex items-center justify-between">
                 <div>
                   <h3 className="text-purple-200 font-semibold mb-1">
-                    🎁 {getTrialDuration()}-Month Free Trial Active
+                    {getTrialDuration()}-Month Free Trial Active
                   </h3>
                   <p className="text-purple-300 text-sm">
                     Your trial ends on{" "}

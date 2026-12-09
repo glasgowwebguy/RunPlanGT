@@ -173,7 +173,7 @@ export class ActivityUpdateService {
     userMaxHR?: number
   ): Promise<void> {
     try {
-      console.log(`🔄 [ActivityUpdateService] Processing activity ${activity.id} for plan ${planId}`);
+      console.log(`[ActivityUpdateService] Processing activity ${activity.id} for plan ${planId}`);
 
       // Extract features from activity
       const features = extractActivityFeatures(activity, userMaxHR);
@@ -219,7 +219,7 @@ export class ActivityUpdateService {
 
         console.log(`✅ [ActivityUpdateService] Activity matched to ${result.workoutId}`);
       } else {
-        console.log(`⚠️ [ActivityUpdateService] Activity ${activity.id} did not match any workout`);
+        console.log(`[ActivityUpdateService] Activity ${activity.id} did not match any workout`);
       }
     } catch (error) {
       console.error('[ActivityUpdateService] Error processing activity:', error);
@@ -246,7 +246,7 @@ export class ActivityUpdateService {
       return;
     }
 
-    console.log(`🔄 [ActivityUpdateService] Processing batch of ${activities.length} activities`);
+    console.log(`[ActivityUpdateService] Processing batch of ${activities.length} activities`);
 
     // Initialize progress tracking
     this.syncProgress.set(planId, {
@@ -274,7 +274,7 @@ export class ActivityUpdateService {
         progress.processed++;
         progress.completed++;
 
-        console.log(`📊 [ActivityUpdateService] Progress: ${progress.processed}/${progress.total}`);
+        console.log(`[ActivityUpdateService] Progress: ${progress.processed}/${progress.total}`);
       } catch (error) {
         console.error(`[ActivityUpdateService] Failed to process activity ${activity.id}:`, error);
 

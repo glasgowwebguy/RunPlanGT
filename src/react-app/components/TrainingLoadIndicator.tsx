@@ -193,7 +193,7 @@ export default function TrainingLoadIndicator({
             <div
               key={index}
               className={`p-3 rounded-lg text-sm border ${
-                rec.includes('⚠️') || rec.includes('🚨')
+                /^(High training load|Very high training load|Fatigued)/.test(rec)
                   ? 'bg-orange-50 border-orange-200 text-orange-700 dark:bg-orange-900/20 dark:border-orange-700 dark:text-orange-300'
                   : rec.includes('high-intensity') || rec.includes('fresh')
                   ? 'bg-blue-50 border-blue-200 text-blue-700 dark:bg-blue-900/20 dark:border-blue-700 dark:text-blue-300'

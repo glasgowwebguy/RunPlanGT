@@ -7,7 +7,7 @@
  */
 
 // Production Cloudflare Worker URL.
-// 👉 Set VITE_WORKER_URL in .env.local (see .env.example) to the URL of YOUR
+// Set VITE_WORKER_URL in .env.local (see .env.example) to the URL of YOUR
 //    deployed Worker, e.g. https://runplan-api.<your-subdomain>.workers.dev
 //    No URL is hard-coded here on purpose.
 const PRODUCTION_WORKER_URL: string = import.meta.env.VITE_WORKER_URL ?? "";

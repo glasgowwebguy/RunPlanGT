@@ -1,7 +1,7 @@
 // Copy to wrangler.jsonc (gitignored) and fill in YOUR values.
 {
   "$schema": "node_modules/wrangler/config-schema.json",
-  "name": "runplan-api", // 👉 your Worker name
+  "name": "runplan-api", // your Worker name
   "main": "./workers/src/index.js",
   "compatibility_date": "2025-06-17",
   "compatibility_flags": ["nodejs_compat"],

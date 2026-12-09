@@ -7,7 +7,7 @@ export async function onRequest(context: any) {
   const apiPath = url.pathname;
 
   // Proxy to the worker.
-  // 👉 Set WORKER_URL as a Cloudflare Pages environment variable to YOUR
+  // Set WORKER_URL as a Cloudflare Pages environment variable to YOUR
   //    deployed Worker URL (e.g. https://runplan-api.<your-subdomain>.workers.dev).
   const workerUrl = `${env.WORKER_URL}${apiPath}${url.search}`;
 

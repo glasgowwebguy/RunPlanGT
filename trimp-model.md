@@ -4,7 +4,7 @@
 
 RunPlan uses a **zone-based TRIMP (Training Impulse) model** (also known as Lucia TRIMP) to quantify training load from running activities. This document explains the model, its implementation, and how it integrates with the Training Load Analysis system.
 
-**✨ NEW (November 2025)**: RunPlan has transitioned from the exponential Edwards TRIMP formula (which used a hardcoded resting HR) to a zone-based TRIMP system that **eliminates the resting heart rate problem entirely**.
+**NEW (November 2025)**: RunPlan has transitioned from the exponential Edwards TRIMP formula (which used a hardcoded resting HR) to a zone-based TRIMP system that **eliminates the resting heart rate problem entirely**.
 
 ---
 
@@ -167,9 +167,9 @@ GET /api/strava/activity/:activityId/streams?userId={userId}
 - `fetchedAt`: ISO timestamp
 
 **Benefits**:
-- ⚡ Instant retrieval (no Strava API call)
-- 💰 Preserves Strava rate limits (100/15min, 1000/day)
-- ♻️ Streams never change once uploaded to Strava
+- Instant retrieval (no Strava API call)
+- Preserves Strava rate limits (100/15min, 1000/day)
+- Streams never change once uploaded to Strava
 
 ---
 
@@ -225,7 +225,7 @@ export function extractActivityFeatures(
   return {
     // ... other fields ...
     trimp,
-    trimpMethod,  // ✨ NEW: Track how TRIMP was calculated
+    trimpMethod,  // NEW: Track how TRIMP was calculated
   };
 }
 ```
@@ -478,6 +478,6 @@ For more information on Training Load Analysis, see:
 ---
 
 **Created**: October 29, 2025
-**Last Updated**: November 7, 2025 ✨ **MAJOR UPDATE**
+**Last Updated**: November 7, 2025 **MAJOR UPDATE**
 **Version**: 2.0 (Zone-Based TRIMP)
 **Status**: Production Implementation

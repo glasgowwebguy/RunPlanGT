@@ -8,10 +8,10 @@
 const https = require("https");
 
 const WORKER_URL =
-  process.env.WORKER_URL || "https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev"; // 👉 your Worker URL
-const MAIN_FIREBASE_PROJECT = process.env.FIREBASE_PROJECT_ID || "your-firebase-project-id"; // 👉 your Firebase project
+  process.env.WORKER_URL || "https://YOUR-WORKER.YOUR-SUBDOMAIN.workers.dev"; // your Worker URL
+const MAIN_FIREBASE_PROJECT = process.env.FIREBASE_PROJECT_ID || "your-firebase-project-id"; // your Firebase project
 
-console.log("🔍 Phase 2 Backend Validation\n");
+console.log("Phase 2 Backend Validation\n");
 console.log("================================\n");
 
 // Helper function to make HTTP requests
@@ -59,7 +59,7 @@ async function validateWorkerHealth() {
         console.log("   ✅ Strava integration enabled");
       }
 
-      console.log(`   ℹ️  Version: ${result.data.version}`);
+      console.log(`    Version: ${result.data.version}`);
       return true;
     } else {
       console.log(`   ❌ Worker health check failed: ${result.status}`);
@@ -82,7 +82,7 @@ async function validateStravaEndpoints() {
     if (result.status === 302 || result.status === 307) {
       console.log("   ✅ Strava OAuth endpoint working (redirect detected)");
     } else {
-      console.log(`   ⚠️  Unexpected status: ${result.status}`);
+      console.log(`    Unexpected status: ${result.status}`);
     }
   } catch (error) {
     console.log(`   ❌ Auth endpoint error: ${error.message}`);
@@ -96,7 +96,7 @@ async function validateStravaEndpoints() {
     if (result.status === 200) {
       console.log("   ✅ Strava status endpoint working");
       if (!result.data.connected) {
-        console.log("   ℹ️  No connections yet (expected)");
+        console.log("    No connections yet (expected)");
       }
     }
   } catch (error) {
@@ -157,7 +157,7 @@ function checkFirebaseConfig() {
     if (rules.includes("stravaConnections")) {
       console.log("   ✅ firestore.rules includes Strava rules");
     } else {
-      console.log("   ⚠️  firestore.rules missing Strava rules");
+      console.log("    firestore.rules missing Strava rules");
     }
   } catch (error) {
     console.log("   ❌ Could not read firestore.rules");
@@ -167,14 +167,14 @@ function checkFirebaseConfig() {
 function printManualSteps() {
   console.log("\n5. Manual Steps Required...\n");
 
-  console.log("   📝 Deploy Firestore Rules:");
+  console.log("   Deploy Firestore Rules:");
   console.log("      1. Go to: https://console.firebase.google.com");
   console.log("      2. Select: your main Firebase project");
   console.log("      3. Navigate: Firestore → Rules");
   console.log("      4. Copy rules from firestore.rules file");
   console.log('      5. Click "Publish"\n');
 
-  console.log("   📝 Update Strava OAuth:");
+  console.log("   Update Strava OAuth:");
   console.log("      1. Go to: https://www.strava.com/settings/api");
   console.log("      2. Find app: your Strava API app");
   console.log('      3. Update "Authorization Callback Domain":');
@@ -186,16 +186,16 @@ function printManualSteps() {
 
 function printSummary(workerValid, filesValid) {
   console.log("\n================================");
-  console.log("📊 Validation Summary\n");
+  console.log("Validation Summary\n");
 
   if (workerValid && filesValid) {
     console.log("✅ Phase 2 Backend: DEPLOYED & VERIFIED");
     console.log("✅ All core files present");
-    console.log("⏳ Manual steps required (see above)");
-    console.log("\n🎉 Ready for Phase 3 frontend development!");
+    console.log("Manual steps required (see above)");
+    console.log("\nReady for Phase 3 frontend development!");
   } else {
     console.log("❌ Some issues found");
-    console.log("⚠️  Review errors above and fix before proceeding");
+    console.log("Review errors above and fix before proceeding");
   }
 
   console.log("\n================================\n");

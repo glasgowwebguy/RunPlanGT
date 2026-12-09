@@ -111,7 +111,7 @@ export default function EnhancedWeeklySummaryCard({
   const completionRate = (completedWorkouts / plannedWorkouts) * 100;
   const volumeRate = (totalDistance / plannedMiles) * 100;
 
-  // ✨ Calculate zone-based TRIMP for each activity
+  // Calculate zone-based TRIMP for each activity
   const calculateTRIMP = (activity: StravaActivity) => {
     if (!activity.average_heartrate || !userMaxHR) return 0;
 
@@ -335,7 +335,7 @@ export default function EnhancedWeeklySummaryCard({
         <div className="flex items-center gap-2">
           <Activity className="w-5 h-5 text-green-600 dark:text-green-400" />
           <h3 className="text-lg font-bold text-green-800 dark:text-green-200">
-            📊 Week {weekNumber} Summary
+            Week {weekNumber} Summary
           </h3>
         </div>
         <div className="flex items-center gap-3">

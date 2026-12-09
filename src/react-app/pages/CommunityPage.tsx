@@ -294,7 +294,7 @@ export default function CommunityPage() {
       containsInappropriateContent(formData.description)
     ) {
       alert(
-        "⚠️ Your submission contains inappropriate language. Please remove any offensive content and try again."
+        "Your submission contains inappropriate language. Please remove any offensive content and try again."
       );
       return;
     }
@@ -362,7 +362,7 @@ export default function CommunityPage() {
 
       if (customizationRatio < 0.1) {
         alert(
-          `⚠️ This appears to be an unmodified template or generated plan.\n\nYou must customize your plan before sharing:\n• Add custom workout names to at least 10% of workouts\n• OR add detailed descriptions (20+ characters) to workouts\n• Personalize the training to reflect your unique approach\n\nCurrently customized: ${customizedWorkouts} of ${totalWorkouts} workouts (${Math.round(
+          `This appears to be an unmodified template or generated plan.\n\nYou must customize your plan before sharing:\n• Add custom workout names to at least 10% of workouts\n• OR add detailed descriptions (20+ characters) to workouts\n• Personalize the training to reflect your unique approach\n\nCurrently customized: ${customizedWorkouts} of ${totalWorkouts} workouts (${Math.round(
             customizationRatio * 100
           )}%)\n\nThis ensures the community gets valuable, unique training plans!`
         );
@@ -404,7 +404,7 @@ export default function CommunityPage() {
 
       if (isDuplicate) {
         alert(
-          `⚠️ A very similar plan already exists in the community.\n\nPlease make your plan more unique by:\n• Adding custom workouts\n• Modifying distances or intensities\n• Personalizing the training approach\n\nThis helps keep the community diverse and valuable!`
+          `A very similar plan already exists in the community.\n\nPlease make your plan more unique by:\n• Adding custom workouts\n• Modifying distances or intensities\n• Personalizing the training approach\n\nThis helps keep the community diverse and valuable!`
         );
         setLoading(false);
         return;
@@ -751,7 +751,7 @@ export default function CommunityPage() {
         {!hasUploaded && (
           <div className="card-gradient rounded-2xl p-4 mb-6 border-2 border-yellow-500/30">
             <p className="text-center text-yellow-400">
-              ⚠️ Upload a plan to unlock voting privileges
+              Upload a plan to unlock voting privileges
             </p>
           </div>
         )}
@@ -822,10 +822,10 @@ export default function CommunityPage() {
 
                   {/* Training Details */}
                   <div className="text-sm text-secondary mb-4 space-y-1 bg-black/20 rounded-lg p-3">
-                    <div>📅 {plan.weeks} weeks</div>
-                    <div>🏃 {plan.preview.totalRuns} total runs</div>
+                    <div>{plan.weeks} weeks</div>
+                    <div>{plan.preview.totalRuns} total runs</div>
                     <div className="truncate">
-                      📝 Week 1: {plan.preview.week1}
+                      Week 1: {plan.preview.week1}
                     </div>
                   </div>
 
@@ -844,8 +844,8 @@ export default function CommunityPage() {
                         Score: {netScore > 0 ? "+" : ""}
                         {netScore}
                       </span>
-                      <span>👍 {plan.thumbsUp}</span>
-                      <span>👎 {plan.thumbsDown}</span>
+                      <span>{plan.thumbsUp}</span>
+                      <span>{plan.thumbsDown}</span>
                     </div>
                     <div className="flex items-center gap-1">
                       <Download className="w-4 h-4" />

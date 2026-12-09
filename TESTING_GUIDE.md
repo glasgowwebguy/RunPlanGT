@@ -343,11 +343,11 @@ As of the latest run:
 
 #### Recommendation Generator Tests: 21 tests
 - ✅ **19 passing**
-- ⚠️ **2 failing** (minor logic differences, not critical)
+- **2 failing** (minor logic differences, not critical)
 
 #### Training Load Tests: 47 tests
 - ✅ **45 passing**
-- ⚠️ **2 failing** (minor test expectation issues)
+- **2 failing** (minor test expectation issues)
 
 ### Total: 68 tests, 64 passing (94% pass rate)
 

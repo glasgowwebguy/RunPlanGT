@@ -11,7 +11,7 @@ import { initializeApp } from "firebase/app";
 import { getFirestore, doc, updateDoc, getDoc } from "firebase/firestore";
 
 // Firebase config for coaches database (same as seedCoaches.ts)
-// 👉 Coach dashboard Firebase project - set these in your shell or .env.local
+// Coach dashboard Firebase project - set these in your shell or .env.local
 //    before running this script (see .env.example).
 const firebaseConfig = {
   apiKey: process.env.VITE_COACH_FIREBASE_API_KEY,
@@ -31,7 +31,7 @@ async function activateCoachSubscription(
   paymentIntentId: string
 ) {
   try {
-    console.log("🔐 Manually activating subscription for coach:", coachId);
+    console.log("Manually activating subscription for coach:", coachId);
 
     // Get current coach data
     const coachRef = doc(db, "coaches", coachId);
@@ -43,9 +43,9 @@ async function activateCoachSubscription(
     }
 
     const coachData = coachSnap.data();
-    console.log("👤 Coach:", coachData.name, coachData.email);
-    console.log("📊 Current status:", coachData.subscriptionStatus);
-    console.log("💳 Has paid:", coachData.hasPaidSubscription);
+    console.log("Coach:", coachData.name, coachData.email);
+    console.log("Current status:", coachData.subscriptionStatus);
+    console.log("Has paid:", coachData.hasPaidSubscription);
 
     // Calculate subscription dates
     const now = new Date();
@@ -69,11 +69,11 @@ async function activateCoachSubscription(
 
     console.log("✅ Subscription activated successfully!");
     console.log(
-      "📅 Subscription expires:",
+      "Subscription expires:",
       subscriptionEnd.toLocaleDateString("en-GB")
     );
-    console.log("💰 Payment ID:", paymentIntentId);
-    console.log("\n🎉 Coach can now be approved by admin!");
+    console.log("Payment ID:", paymentIntentId);
+    console.log("\nCoach can now be approved by admin!");
   } catch (error) {
     console.error("❌ Error activating subscription:", error);
     throw error;

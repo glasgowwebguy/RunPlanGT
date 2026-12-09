@@ -125,7 +125,7 @@ const templates = [
 ];
 
 // Generate each template
-console.log("🏃 Starting template generation...\n");
+console.log("Starting template generation...\n");
 
 const outputDir = path.join(__dirname, "../src/react-app/data/templates/full");
 
@@ -171,7 +171,7 @@ for (const config of templates) {
   }
 }
 
-console.log(`\n✨ Template generation complete!`);
+console.log(`\nTemplate generation complete!`);
 console.log(`   Success: ${successCount}`);
 console.log(`   Errors: ${errorCount}`);
-console.log(`\n📁 Templates saved to: ${outputDir}`);
+console.log(`\nTemplates saved to: ${outputDir}`);

@@ -101,7 +101,7 @@ export default function ConnectSuccess() {
           <>
             <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
             <h2 className="text-2xl font-bold text-white mb-2">
-              Stripe Connected Successfully! 🎉
+              Stripe Connected Successfully!
             </h2>
             <p className="text-slate-400 mb-4">
               Your bank account is now connected. Redirecting to login...

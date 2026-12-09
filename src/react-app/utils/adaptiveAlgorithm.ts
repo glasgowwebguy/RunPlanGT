@@ -334,11 +334,11 @@ export function getInjuryRiskMessage(
   const highHR = recent.filter((w) => w.hrDeviation > 0.1).length >= 2;
 
   if (lowCompliance) {
-    return "⚠️ Multiple incomplete weeks detected. Consider taking extra rest days to prevent injury.";
+    return "Multiple incomplete weeks detected. Consider taking extra rest days to prevent injury.";
   }
 
   if (highHR) {
-    return "⚠️ Elevated heart rate detected across multiple weeks. This may indicate overtraining. Consider reducing intensity.";
+    return "Elevated heart rate detected across multiple weeks. This may indicate overtraining. Consider reducing intensity.";
   }
 
   return null;

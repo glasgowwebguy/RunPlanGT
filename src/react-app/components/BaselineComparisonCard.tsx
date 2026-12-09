@@ -283,7 +283,7 @@ export default function BaselineComparisonCard({
       {/* Info Footer */}
       <div className="mt-4 pt-4 border-t border-gray-200 dark:border-gray-700">
         <p className="text-xs text-gray-500 dark:text-gray-400">
-          💡 Your baseline is calculated from {baseline.weeksAnalyzed} weeks of training history.
+          Your baseline is calculated from {baseline.weeksAnalyzed} weeks of training history.
           Deviations within ±15% are normal. Baseline updates every 2 weeks.
         </p>
       </div>

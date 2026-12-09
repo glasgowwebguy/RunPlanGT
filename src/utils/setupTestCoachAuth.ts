@@ -13,14 +13,14 @@ const auth = getAuth(app);
 const db = getFirestore(app);
 
 async function setupTestCoachAuth() {
-  console.log("🔧 Setting up test coach authentication...\n");
+  console.log("Setting up test coach authentication...\n");
 
   try {
     // Create Firebase Auth user for Sarah MacLeod
     const email = "sarah.macleod@example.com";
     const password = "password123";
 
-    console.log(`📧 Creating auth user for: ${email}`);
+    console.log(`Creating auth user for: ${email}`);
 
     const userCredential = await createUserWithEmailAndPassword(
       auth,
@@ -32,7 +32,7 @@ async function setupTestCoachAuth() {
     console.log(`✅ Auth user created with UID: ${uid}\n`);
 
     // Update Firestore document to link it to the auth user
-    console.log("📝 Updating Firestore coach document...");
+    console.log("Updating Firestore coach document...");
 
     const coachRef = doc(db, "coaches", "test_coach_1");
     await updateDoc(coachRef, {
@@ -43,7 +43,7 @@ async function setupTestCoachAuth() {
 
     // Also need to rename the document ID to match the UID
     // This requires creating a new document and deleting the old one
-    console.log("🔄 Renaming coach document ID to match UID...");
+    console.log("Renaming coach document ID to match UID...");
 
     // Get the old document data
     const { getDoc } = await import("firebase/firestore");
@@ -69,18 +69,18 @@ async function setupTestCoachAuth() {
       console.log("✅ Old coach document deleted\n");
     }
 
-    console.log("🎉 Test coach authentication setup complete!\n");
-    console.log("📋 Login Credentials:");
+    console.log("Test coach authentication setup complete!\n");
+    console.log("Login Credentials:");
     console.log(`   Email: ${email}`);
     console.log(`   Password: ${password}`);
-    console.log(`\n🔗 Login at: http://localhost:5173/coach/login\n`);
+    console.log(`\nLogin at: http://localhost:5173/coach/login\n`);
   } catch (error: any) {
     if (error.code === "auth/email-already-in-use") {
-      console.log("⚠️  Auth user already exists");
-      console.log("\n📋 Login Credentials:");
+      console.log("Auth user already exists");
+      console.log("\nLogin Credentials:");
       console.log(`   Email: sarah.macleod@example.com`);
       console.log(`   Password: password123`);
-      console.log(`\n🔗 Login at: http://localhost:5173/coach/login\n`);
+      console.log(`\nLogin at: http://localhost:5173/coach/login\n`);
     } else {
       console.error("❌ Error:", error.message);
       throw error;

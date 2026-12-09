@@ -156,5 +156,5 @@ function generateAll16WeekPlans() {
 }
 
 // Run the generation
-console.log("🚀 Generating 16-week training plan templates...\n");
+console.log("Generating 16-week training plan templates...\n");
 generateAll16WeekPlans();

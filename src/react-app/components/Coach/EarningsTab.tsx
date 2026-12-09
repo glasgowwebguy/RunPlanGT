@@ -184,7 +184,7 @@ export default function EarningsTab({ coachData }: EarningsTabProps) {
       {/* Payment Info */}
       <div className="mt-6 bg-blue-900 border border-blue-700 rounded-lg p-4">
         <h3 className="text-blue-200 font-semibold mb-2">
-          💰 Payment Information
+          Payment Information
         </h3>
         <p className="text-blue-300 text-sm">
           You keep 90% of every review fee. Payments are automatically

@@ -152,7 +152,7 @@ export default function WeeklyTrendVisualization({
       <div className="flex items-center gap-2 mb-4">
         <TrendingUp className="w-5 h-5 text-blue-600 dark:text-blue-400" />
         <h3 className="text-lg font-bold text-blue-800 dark:text-blue-200">
-          📈 Training Trends
+          Training Trends
         </h3>
         <span className="text-xs text-gray-500 dark:text-gray-500 ml-auto">
           Last {recentWeeks.length} weeks
@@ -262,11 +262,11 @@ export default function WeeklyTrendVisualization({
             <>
               <strong>Volume Insight:</strong> {
                 trend && trend.change > 15
-                  ? '⚠️ Sharp increase in volume. Monitor for fatigue and consider a recovery week.'
+                  ? 'Sharp increase in volume. Monitor for fatigue and consider a recovery week.'
                   : trend && trend.change > 10
-                  ? '⚡ Good progressive overload. Ensure adequate recovery between hard sessions.'
+                  ? 'Good progressive overload. Ensure adequate recovery between hard sessions.'
                   : trend && trend.change < -15
-                  ? '💡 Volume decreased significantly. Good for recovery, but ensure consistency.'
+                  ? 'Volume decreased significantly. Good for recovery, but ensure consistency.'
                   : '✓ Steady volume progression. Maintain this consistency for best results.'
               }
             </>
@@ -275,10 +275,10 @@ export default function WeeklyTrendVisualization({
             <>
               <strong>Training Load Insight:</strong> {
                 avgTRIMP > 100
-                  ? '⚡ High training load. Excellent for building fitness, but watch for overtraining.'
+                  ? 'High training load. Excellent for building fitness, but watch for overtraining.'
                   : avgTRIMP > 60
                   ? '✓ Moderate training load. Good balance of stress and recovery.'
-                  : '💡 Light training load. Consider adding intensity or duration if feeling recovered.'
+                  : 'Light training load. Consider adding intensity or duration if feeling recovered.'
               }
             </>
           )}
@@ -286,7 +286,7 @@ export default function WeeklyTrendVisualization({
             <>
               <strong>Heart Rate Insight:</strong> {
                 trend && trend.change > 5
-                  ? '⚠️ Elevated heart rate may indicate fatigue. Prioritize easy runs and recovery.'
+                  ? 'Elevated heart rate may indicate fatigue. Prioritize easy runs and recovery.'
                   : trend && trend.change < -5
                   ? '✓ Decreasing heart rate shows improving fitness. Great progress!'
                   : '✓ Stable heart rate indicates good training balance.'
@@ -297,10 +297,10 @@ export default function WeeklyTrendVisualization({
             <>
               <strong>Completion Insight:</strong> {
                 avgCompletion >= 0.9
-                  ? "🎉 Excellent consistency! You're hitting almost all your planned workouts."
+                  ? "Excellent consistency! You're hitting almost all your planned workouts."
                   : avgCompletion >= 0.75
                   ? "✓ Good consistency. Try to hit 90%+ for optimal progress."
-                  : "💡 Completion could be improved. Review your schedule and adjust if needed."
+                  : "Completion could be improved. Review your schedule and adjust if needed."
               }
             </>
           )}
