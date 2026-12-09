@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Email Template Test</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; background: #f5f5f5; }
+    .template-section { background: white; padding: 20px; margin: 20px 0; border-radius: 8px; }
+    h1 { color: #333; }
+    h2 { color: #667eea; border-bottom: 2px solid #667eea; padding-bottom: 10px; }
+  </style>
+</head>
+<body>
+  <h1>RunPlan Email Templates - Preview</h1>
+
+  <div class="template-section">
+    <h2>1. Subscription Reminder (7 days before expiry)</h2>
+    <p><strong>When sent:</strong> 7 days before subscription expires</p>
+    <p><strong>Purpose:</strong> Remind coach their subscription will auto-renew</p>
+    <iframe srcdoc='
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      </head>
+      <body style="font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px; text-align: center; border-radius: 10px 10px 0 0;">
+          <h1 style="color: white; margin: 0; font-size: 24px;">RunPlan</h1>
+        </div>
+
+        <div style="background: #ffffff; padding: 30px; border: 1px solid #e0e0e0; border-top: none; border-radius: 0 0 10px 10px;">
+          <h2 style="color: #333; margin-top: 0;">Your Subscription Renews Soon</h2>
+
+          <p>Hi John Smith,</p>
+
+          <p>This is a friendly reminder that your RunPlan coach subscription will renew in <strong>7 days</strong>.</p>
+
+          <div style="background: #f8f9fa; border-left: 4px solid #667eea; padding: 15px; margin: 20px 0;">
+            <p style="margin: 0;"><strong>Renewal Date:</strong> 3 November 2025</p>
+            <p style="margin: 10px 0 0 0;"><strong>Amount:</strong> £100.00</p>
+          </div>
+
+          <p>Your subscription will automatically renew using your saved payment method. You will continue to receive review requests and earn coaching fees.</p>
+
+          <p><strong>Need to update your payment method?</strong></p>
+          <p>Visit your dashboard to manage your subscription and payment details.</p>
+
+          <div style="text-align: center; margin: 30px 0;">
+            <a href="https://runplan.run/coach/dashboard" style="background: #667eea; color: white; padding: 12px 30px; text-decoration: none; border-radius: 5px; display: inline-block; font-weight: 600;">Go to Dashboard</a>
+          </div>
+
+          <hr style="border: none; border-top: 1px solid #e0e0e0; margin: 30px 0;">
+
+          <p style="color: #666; font-size: 14px;">If you have any questions about your subscription, please contact us at <a href="mailto:support@runplan.app" style="color: #667eea;">support@runplan.app</a></p>
+
+          <p style="color: #666; font-size: 14px; margin-top: 20px;">
+            Best regards,<br>
+            The RunPlan Team
+          </p>
+        </div>
+      </body>
+      </html>
+    ' width="100%" height="600" style="border: 1px solid #ddd;"></iframe>
+  </div>
+
+  <div class="template-section">
+    <h2>2. Subscription Expired</h2>
+    <p><strong>When sent:</strong> When subscription expires or is cancelled</p>
+    <p><strong>Purpose:</strong> Notify coach and encourage renewal</p>
+    <iframe srcdoc='
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      </head>
+      <body style="font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
+        <div style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); padding: 30px; text-align: center; border-radius: 10px 10px 0 0;">
+          <h1 style="color: white; margin: 0; font-size: 24px;">RunPlan</h1>
+        </div>
+
+        <div style="background: #ffffff; padding: 30px; border: 1px solid #e0e0e0; border-top: none; border-radius: 0 0 10px 10px;">
+          <h2 style="color: #333; margin-top: 0;">Your Subscription Has Expired</h2>
+
+          <p>Hi John Smith,</p>
+
+          <p>Your RunPlan coach subscription expired on <strong>27 October 2025</strong>.</p>
+
+          <div style="background: #fff3cd; border-left: 4px solid #ffc107; padding: 15px; margin: 20px 0;">
+            <p style="margin: 0; color: #856404;"><strong>⚠️ Important:</strong> You will no longer receive review requests or appear in the coach directory until you renew your subscription.</p>
+          </div>
+
+          <p><strong>Renew today to continue:</strong></p>
+          <ul style="line-height: 1.8;">
+            <li>Receiving runner review requests</li>
+            <li>Earning coaching fees (90% per review)</li>
+            <li>Appearing in the verified coach directory</li>
+            <li>Building your coaching reputation</li>
+          </ul>
+
+          <div style="text-align: center; margin: 30px 0;">
+            <a href="https://runplan.run/coach/dashboard" style="background: #f5576c; color: white; padding: 12px 30px; text-decoration: none; border-radius: 5px; display: inline-block; font-weight: 600;">Renew Subscription</a>
+          </div>
+
+          <p>Annual subscription: <strong>£100</strong> (90% goes to you per review, 10% platform fee)</p>
+
+          <hr style="border: none; border-top: 1px solid #e0e0e0; margin: 30px 0;">
+
+          <p style="color: #666; font-size: 14px;">Questions? We are here to help at <a href="mailto:support@runplan.app" style="color: #667eea;">support@runplan.app</a></p>
+
+          <p style="color: #666; font-size: 14px; margin-top: 20px;">
+            Best regards,<br>
+            The RunPlan Team
+          </p>
+        </div>
+      </body>
+      </html>
+    ' width="100%" height="700" style="border: 1px solid #ddd;"></iframe>
+  </div>
+
+  <div class="template-section">
+    <h2>3. Subscription Renewed</h2>
+    <p><strong>When sent:</strong> After successful renewal payment</p>
+    <p><strong>Purpose:</strong> Confirm renewal and new expiry date</p>
+    <iframe srcdoc='
+      <!DOCTYPE html>
+      <html>
+      <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      </head>
+      <body style="font-family: -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica Neue, Arial, sans-serif; line-height: 1.6; color: #333; max-width: 600px; margin: 0 auto; padding: 20px;">
+        <div style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); padding: 30px; text-align: center; border-radius: 10px 10px 0 0;">
+          <h1 style="color: white; margin: 0; font-size: 24px;">RunPlan</h1>
+          <p style="color: white; margin: 10px 0 0 0; font-size: 16px;">✓ Subscription Renewed</p>
+        </div>
+
+        <div style="background: #ffffff; padding: 30px; border: 1px solid #e0e0e0; border-top: none; border-radius: 0 0 10px 10px;">
+          <h2 style="color: #333; margin-top: 0;">Thank You for Renewing!</h2>
+
+          <p>Hi John Smith,</p>
+
+          <p>Great news! Your RunPlan coach subscription has been successfully renewed.</p>
+
+          <div style="background: #d4edda; border-left: 4px solid #28a745; padding: 15px; margin: 20px 0;">
+            <p style="margin: 0; color: #155724;"><strong>✓ Payment Confirmed</strong></p>
+            <p style="margin: 10px 0 0 0; color: #155724;">Amount: £100.00</p>
+          </div>
+
+          <p><strong>Your subscription details:</strong></p>
+          <ul style="line-height: 1.8;">
+            <li>Subscription active until: <strong>27 October 2026</strong></li>
+            <li>You will continue receiving review requests</li>
+            <li>Your profile remains in the coach directory</li>
+            <li>£90 per review goes directly to you</li>
+          </ul>
+
+          <div style="text-align: center; margin: 30px 0;">
+            <a href="https://runplan.run/coach/dashboard" style="background: #667eea; color: white; padding: 12px 30px; text-decoration: none; border-radius: 5px; display: inline-block; font-weight: 600;">Go to Dashboard</a>
+          </div>
+
+          <hr style="border: none; border-top: 1px solid #e0e0e0; margin: 30px 0;">
+
+          <p style="color: #666; font-size: 14px;">Need help or have questions? Contact us at <a href="mailto:support@runplan.app" style="color: #667eea;">support@runplan.app</a></p>
+
+          <p style="color: #666; font-size: 14px; margin-top: 20px;">
+            Thank you for being part of RunPlan!<br>
+            The RunPlan Team
+          </p>
+        </div>
+      </body>
+      </html>
+    ' width="100%" height="700" style="border: 1px solid #ddd;"></iframe>
+  </div>
+
+  <div class="template-section">
+    <h2>✅ Testing Checklist</h2>
+    <ul>
+      <li>✅ All templates use RunPlan branding (purple/pink gradients)</li>
+      <li>✅ Mobile-responsive styling with inline CSS</li>
+      <li>✅ Clear call-to-action buttons</li>
+      <li>✅ Proper formatting for UK dates and GBP currency</li>
+      <li>✅ Support email and footer links included</li>
+      <li>✅ Appropriate tone for each scenario (reminder, warning, celebration)</li>
+    </ul>
+  </div>
+</body>
+</html>

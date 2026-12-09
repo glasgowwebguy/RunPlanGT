@@ -1,0 +1,9 @@
+# Secrets for the Worker during `wrangler dev`. Copy to .dev.vars (gitignored).
+# In production set each with: npx wrangler secret put NAME
+
+STRAVA_CLIENT_SECRET=
+STRIPE_SECRET_KEY=sk_test_...
+STRIPE_WEBHOOK_SECRET=whsec_...
+RESEND_API_KEY=
+# Used to encrypt Strava tokens at rest (any long random string)
+ENCRYPTION_KEY=

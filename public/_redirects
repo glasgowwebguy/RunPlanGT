@@ -1,0 +1,2 @@
+# API requests are proxied by functions/api/[[path]].ts (set WORKER_URL in Pages).
+/*      /index.html   200

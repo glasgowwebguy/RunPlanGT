@@ -1,0 +1,24 @@
+RunPlan
+Copyright 2025-2026 glasgowwebguy and the RunPlan contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+-------------------------------------------------------------------------------
+Trademarks
+-------------------------------------------------------------------------------
+"RunPlan", the RunPlan logo, and the runplan.run and runplan.app domains are
+trademarks of the copyright holder. In line with Section 6 of the Apache
+License, this licence does NOT grant permission to use them. If you run or
+distribute a modified version, you must give it a different name and logo and
+point it at your own backend (see "Configuration" in README.md).
+
+You may state that your project is "based on RunPlan" in a factual way.
+
+-------------------------------------------------------------------------------
+Third-party services
+-------------------------------------------------------------------------------
+This source code integrates with third-party services (including Strava,
+Firebase, Stripe, Resend and Cloudflare). The Apache License covers this
+source code only. Use of those services is governed by their own terms, and
+you must obtain your own API keys and credentials for them. No keys or
+credentials are included in this repository.

@@ -1,0 +1,25 @@
+// Copy to wrangler.jsonc (gitignored) and fill in YOUR values.
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "runplan-api", // 👉 your Worker name
+  "main": "./workers/src/index.js",
+  "compatibility_date": "2025-06-17",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": { "enabled": true },
+  "upload_source_maps": true,
+
+  // Non-secret settings. Secrets go in .dev.vars / `wrangler secret put`.
+  "vars": {
+    "STRAVA_CLIENT_ID": "YOUR_STRAVA_CLIENT_ID",
+    "FIREBASE_MAIN_PROJECT_ID": "your-main-project-id",
+    "FIREBASE_PROJECT_ID": "your-main-project-id",
+    "COACH_FIREBASE_PROJECT_ID": "your-coach-project-id",
+    "FRONTEND_URL": "https://your-site.example"
+  },
+
+  // KV namespace for Strava data caching.
+  // Create with: npx wrangler kv namespace create STRAVA_CACHE
+  "kv_namespaces": [
+    { "binding": "STRAVA_CACHE", "id": "YOUR_KV_NAMESPACE_ID", "preview_id": "YOUR_KV_PREVIEW_ID" }
+  ]
+}

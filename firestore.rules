@@ -1,0 +1,70 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Coaches Collection - Allow reads and writes for testing
+    match /coaches/{coachId} {
+      // Allow reading all coaches (for admin panel and active coach list)
+      allow read: if true;
+      // Allow writes for testing (TODO: restrict to backend only in production)
+      allow write: if true;
+    }
+    
+    // Review Requests - Allow backend to create/update
+    match /reviewRequests/{requestId} {
+      allow read, write: if true; // Backend access only in production
+    }
+    
+    // Strava Connections (for adaptive training)
+    match /stravaConnections/{userId} {
+      // Allow backend worker (via REST API) to read/write
+      // Tokens are encrypted, so this is safe for REST API access
+      allow read: if true;  // Backend worker needs unauthenticated read access
+      allow write: if true; // Backend worker needs unauthenticated write access
+    }
+    
+    // Community Running Plans Collection
+    match /runningPlans/{planId} {
+      
+      // Allow anyone to read plans (for browsing)
+      allow read: if true;
+      
+      // Allow authenticated users to create plans
+      allow create: if request.auth != null
+                    && request.resource.data.keys().hasAll([
+                      'planName', 'authorName', 'experienceLevel',
+                      'description', 'uploadDate', 'thumbsUp', 
+                      'thumbsDown', 'downloads', 'weeks', 'preview',
+                      'planData', 'uploaderId'
+                    ])
+                    && request.resource.data.planName is string
+                    && request.resource.data.planName.size() > 0
+                    && request.resource.data.planName.size() <= 100
+                    && request.resource.data.authorName is string
+                    && request.resource.data.authorName.size() > 0
+                    && request.resource.data.authorName.size() <= 50
+                    && request.resource.data.experienceLevel in ['Beginner', 'Intermediate', 'Advanced', 'Elite']
+                    && request.resource.data.description is string
+                    && request.resource.data.description.size() > 0
+                    && request.resource.data.description.size() <= 200
+                    && request.resource.data.thumbsUp is int
+                    && request.resource.data.thumbsDown is int
+                    && request.resource.data.downloads is int
+                    && request.resource.data.weeks is int
+                    && request.resource.data.uploaderId == request.auth.uid;
+      
+      // Allow authenticated users to update only vote counts and downloads
+      allow update: if request.auth != null
+                    && request.resource.data.diff(resource.data).affectedKeys()
+                       .hasOnly(['thumbsUp', 'thumbsDown', 'downloads'])
+                    && request.resource.data.thumbsUp >= resource.data.thumbsUp
+                    && request.resource.data.thumbsDown >= resource.data.thumbsDown
+                    && request.resource.data.downloads >= resource.data.downloads;
+      
+      // Allow deletion only by system (for cleanup operations)
+      // In production, you may want to restrict this further or use Cloud Functions
+      allow delete: if request.auth != null;
+    }
+  }
+}

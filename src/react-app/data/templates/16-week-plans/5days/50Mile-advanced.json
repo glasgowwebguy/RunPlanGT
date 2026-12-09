@@ -1,0 +1,1419 @@
+{
+  "id": "1759752002337",
+  "name": "50Mile Advanced 16-Week Template",
+  "raceDate": "2026-09-01",
+  "raceDistance": "50Mile",
+  "maxHeartRate": 185,
+  "currentWeeklyMiles": 55,
+  "targetWeeklyMiles": 80,
+  "experienceLevel": "Advanced",
+  "trainingDays": 5,
+  "longRunDay": "Sunday",
+  "selectedDays": [
+    "Monday",
+    "Tuesday",
+    "Wednesday",
+    "Saturday",
+    "Sunday"
+  ],
+  "weeks": [
+    {
+      "weekNumber": 1,
+      "phase": "Build",
+      "startDate": "2026-03-09",
+      "endDate": "2026-03-15",
+      "totalMiles": 65,
+      "days": [
+        {
+          "date": "2026-03-09",
+          "dayName": "Monday",
+          "workout": {
+            "id": "1-0",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 10,
+            "heartRateZone": "Zone2",
+            "description": "Easy aerobic run",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-03-10",
+          "dayName": "Tuesday",
+          "workout": {
+            "id": "1-1",
+            "type": "TempoRun",
+            "customName": null,
+            "distance": 15,
+            "heartRateZone": "Zone3",
+            "description": "Tempo run - moderately hard sustainable pace",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-03-11",
+          "dayName": "Wednesday",
+          "workout": {
+            "id": "1-2",
+            "type": "HillRepeats",
+            "customName": null,
+            "distance": 10,
+            "heartRateZone": "Zone4",
+            "description": "Hill repeats - build strength and power",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-03-12",
+          "dayName": "Thursday",
+          "workout": null
+        },
+        {
+          "date": "2026-03-13",
+          "dayName": "Friday",
+          "workout": null
+        },
+        {
+          "date": "2026-03-14",
+          "dayName": "Saturday",
+          "workout": {
+            "id": "1-5",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 8,
+            "heartRateZone": "Zone2",
+            "description": "Short recovery run - easy pace",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-03-15",
+          "dayName": "Sunday",
+          "workout": {
+            "id": "1-6",
+            "type": "LongRun",
+            "customName": null,
+            "distance": 22,
+            "heartRateZone": "Zone2",
+            "description": "Long run at easy pace - build endurance",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        }
+      ]
+    },
+    {
+      "weekNumber": 2,
+      "phase": "Build",
+      "startDate": "2026-03-23",
+      "endDate": "2026-03-29",
+      "totalMiles": 70,
+      "days": [
+        {
+          "date": "2026-03-23",
+          "dayName": "Monday",
+          "workout": {
+            "id": "2-0",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 11,
+            "heartRateZone": "Zone2",
+            "description": "Easy aerobic run",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-03-24",
+          "dayName": "Tuesday",
+          "workout": {
+            "id": "2-1",
+            "type": "TempoRun",
+            "customName": null,
+            "distance": 16,
+            "heartRateZone": "Zone3",
+            "description": "Tempo run - moderately hard sustainable pace",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-03-25",
+          "dayName": "Wednesday",
+          "workout": {
+            "id": "2-2",
+            "type": "HillRepeats",
+            "customName": null,
+            "distance": 11,
+            "heartRateZone": "Zone4",
+            "description": "Hill repeats - build strength and power",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-03-26",
+          "dayName": "Thursday",
+          "workout": null
+        },
+        {
+          "date": "2026-03-27",
+          "dayName": "Friday",
+          "workout": null
+        },
+        {
+          "date": "2026-03-28",
+          "dayName": "Saturday",
+          "workout": {
+            "id": "2-5",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 8,
+            "heartRateZone": "Zone2",
+            "description": "Short recovery run - easy pace",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-03-29",
+          "dayName": "Sunday",
+          "workout": {
+            "id": "2-6",
+            "type": "LongRun",
+            "customName": null,
+            "distance": 24,
+            "heartRateZone": "Zone2",
+            "description": "Long run at easy pace - build endurance",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        }
+      ]
+    },
+    {
+      "weekNumber": 3,
+      "phase": "Build",
+      "startDate": "2026-04-06",
+      "endDate": "2026-04-12",
+      "totalMiles": 71,
+      "days": [
+        {
+          "date": "2026-04-06",
+          "dayName": "Monday",
+          "workout": {
+            "id": "3-0",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 11,
+            "heartRateZone": "Zone2",
+            "description": "Easy aerobic run",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-04-07",
+          "dayName": "Tuesday",
+          "workout": {
+            "id": "3-1",
+            "type": "TempoRun",
+            "customName": null,
+            "distance": 16,
+            "heartRateZone": "Zone3",
+            "description": "Tempo run - moderately hard sustainable pace",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-04-08",
+          "dayName": "Wednesday",
+          "workout": {
+            "id": "3-2",
+            "type": "HillRepeats",
+            "customName": null,
+            "distance": 12,
+            "heartRateZone": "Zone4",
+            "description": "Hill repeats - build strength and power",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-04-09",
+          "dayName": "Thursday",
+          "workout": null
+        },
+        {
+          "date": "2026-04-10",
+          "dayName": "Friday",
+          "workout": null
+        },
+        {
+          "date": "2026-04-11",
+          "dayName": "Saturday",
+          "workout": {
+            "id": "3-5",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 8,
+            "heartRateZone": "Zone2",
+            "description": "Short recovery run - easy pace",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-04-12",
+          "dayName": "Sunday",
+          "workout": {
+            "id": "3-6",
+            "type": "LongRun",
+            "customName": null,
+            "distance": 24,
+            "heartRateZone": "Zone2",
+            "description": "Long run at easy pace - build endurance",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        }
+      ]
+    },
+    {
+      "weekNumber": 4,
+      "phase": "Build",
+      "startDate": "2026-04-13",
+      "endDate": "2026-04-19",
+      "totalMiles": 73,
+      "days": [
+        {
+          "date": "2026-04-13",
+          "dayName": "Monday",
+          "workout": {
+            "id": "4-0",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 11,
+            "heartRateZone": "Zone2",
+            "description": "Easy aerobic run",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-04-14",
+          "dayName": "Tuesday",
+          "workout": {
+            "id": "4-1",
+            "type": "TempoRun",
+            "customName": null,
+            "distance": 18,
+            "heartRateZone": "Zone3",
+            "description": "Tempo run - moderately hard sustainable pace",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-04-15",
+          "dayName": "Wednesday",
+          "workout": {
+            "id": "4-2",
+            "type": "HillRepeats",
+            "customName": null,
+            "distance": 12,
+            "heartRateZone": "Zone4",
+            "description": "Hill repeats - build strength and power",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-04-16",
+          "dayName": "Thursday",
+          "workout": null
+        },
+        {
+          "date": "2026-04-17",
+          "dayName": "Friday",
+          "workout": null
+        },
+        {
+          "date": "2026-04-18",
+          "dayName": "Saturday",
+          "workout": {
+            "id": "4-5",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 8,
+            "heartRateZone": "Zone2",
+            "description": "Short recovery run - easy pace",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-04-19",
+          "dayName": "Sunday",
+          "workout": {
+            "id": "4-6",
+            "type": "LongRun",
+            "customName": null,
+            "distance": 24,
+            "heartRateZone": "Zone2",
+            "description": "Long run at easy pace - build endurance",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        }
+      ]
+    },
+    {
+      "weekNumber": 5,
+      "phase": "Build (Recovery)",
+      "startDate": "2026-04-27",
+      "endDate": "2026-05-03",
+      "totalMiles": 60,
+      "days": [
+        {
+          "date": "2026-04-27",
+          "dayName": "Monday",
+          "workout": {
+            "id": "5-0",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 9,
+            "heartRateZone": "Zone1",
+            "description": "Recovery run - very easy pace",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-04-28",
+          "dayName": "Tuesday",
+          "workout": {
+            "id": "5-1",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 11,
+            "heartRateZone": "Zone1",
+            "description": "Recovery run - very easy pace",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-04-29",
+          "dayName": "Wednesday",
+          "workout": {
+            "id": "5-2",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 12,
+            "heartRateZone": "Zone1",
+            "description": "Recovery run - very easy pace",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-04-30",
+          "dayName": "Thursday",
+          "workout": null
+        },
+        {
+          "date": "2026-05-01",
+          "dayName": "Friday",
+          "workout": null
+        },
+        {
+          "date": "2026-05-02",
+          "dayName": "Saturday",
+          "workout": {
+            "id": "5-5",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 11,
+            "heartRateZone": "Zone1",
+            "description": "Recovery run - very easy pace",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-05-03",
+          "dayName": "Sunday",
+          "workout": {
+            "id": "5-6",
+            "type": "LongRun",
+            "customName": null,
+            "distance": 17,
+            "heartRateZone": "Zone1",
+            "description": "Recovery long run - very easy pace",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        }
+      ]
+    },
+    {
+      "weekNumber": 6,
+      "phase": "Build",
+      "startDate": "2026-05-11",
+      "endDate": "2026-05-17",
+      "totalMiles": 79,
+      "days": [
+        {
+          "date": "2026-05-11",
+          "dayName": "Monday",
+          "workout": {
+            "id": "6-0",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 12,
+            "heartRateZone": "Zone2",
+            "description": "Easy aerobic run",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-05-12",
+          "dayName": "Tuesday",
+          "workout": {
+            "id": "6-1",
+            "type": "TempoRun",
+            "customName": null,
+            "distance": 19,
+            "heartRateZone": "Zone3",
+            "description": "Tempo run - moderately hard sustainable pace",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-05-13",
+          "dayName": "Wednesday",
+          "workout": {
+            "id": "6-2",
+            "type": "HillRepeats",
+            "customName": null,
+            "distance": 14,
+            "heartRateZone": "Zone4",
+            "description": "Hill repeats - build strength and power",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-05-14",
+          "dayName": "Thursday",
+          "workout": null
+        },
+        {
+          "date": "2026-05-15",
+          "dayName": "Friday",
+          "workout": null
+        },
+        {
+          "date": "2026-05-16",
+          "dayName": "Saturday",
+          "workout": {
+            "id": "6-5",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 10,
+            "heartRateZone": "Zone2",
+            "description": "Easy aerobic run - build base fitness",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-05-17",
+          "dayName": "Sunday",
+          "workout": {
+            "id": "6-6",
+            "type": "LongRun",
+            "customName": null,
+            "distance": 24,
+            "heartRateZone": "Zone2",
+            "description": "Long run at easy pace - build endurance",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        }
+      ]
+    },
+    {
+      "weekNumber": 7,
+      "phase": "Build (Recovery)",
+      "startDate": "2026-05-25",
+      "endDate": "2026-05-31",
+      "totalMiles": 65,
+      "days": [
+        {
+          "date": "2026-05-25",
+          "dayName": "Monday",
+          "workout": {
+            "id": "7-0",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 10,
+            "heartRateZone": "Zone1",
+            "description": "Recovery run - very easy pace",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-05-26",
+          "dayName": "Tuesday",
+          "workout": {
+            "id": "7-1",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 11,
+            "heartRateZone": "Zone1",
+            "description": "Recovery run - very easy pace",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-05-27",
+          "dayName": "Wednesday",
+          "workout": {
+            "id": "7-2",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 12,
+            "heartRateZone": "Zone1",
+            "description": "Recovery run - very easy pace",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-05-28",
+          "dayName": "Thursday",
+          "workout": null
+        },
+        {
+          "date": "2026-05-29",
+          "dayName": "Friday",
+          "workout": null
+        },
+        {
+          "date": "2026-05-30",
+          "dayName": "Saturday",
+          "workout": {
+            "id": "7-5",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 11,
+            "heartRateZone": "Zone1",
+            "description": "Recovery run - very easy pace",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-05-31",
+          "dayName": "Sunday",
+          "workout": {
+            "id": "7-6",
+            "type": "LongRun",
+            "customName": null,
+            "distance": 21,
+            "heartRateZone": "Zone1",
+            "description": "Recovery long run - very easy pace",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        }
+      ]
+    },
+    {
+      "weekNumber": 8,
+      "phase": "Build",
+      "startDate": "2026-06-01",
+      "endDate": "2026-06-07",
+      "totalMiles": 84,
+      "days": [
+        {
+          "date": "2026-06-01",
+          "dayName": "Monday",
+          "workout": {
+            "id": "8-0",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 13,
+            "heartRateZone": "Zone2",
+            "description": "Easy aerobic run",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-06-02",
+          "dayName": "Tuesday",
+          "workout": {
+            "id": "8-1",
+            "type": "TempoRun",
+            "customName": null,
+            "distance": 20,
+            "heartRateZone": "Zone3",
+            "description": "Tempo run - moderately hard sustainable pace",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-06-03",
+          "dayName": "Wednesday",
+          "workout": {
+            "id": "8-2",
+            "type": "HillRepeats",
+            "customName": null,
+            "distance": 14,
+            "heartRateZone": "Zone4",
+            "description": "Hill repeats - build strength and power",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-06-04",
+          "dayName": "Thursday",
+          "workout": null
+        },
+        {
+          "date": "2026-06-05",
+          "dayName": "Friday",
+          "workout": null
+        },
+        {
+          "date": "2026-06-06",
+          "dayName": "Saturday",
+          "workout": {
+            "id": "8-5",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 10,
+            "heartRateZone": "Zone2",
+            "description": "Easy aerobic run - build base fitness",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-06-07",
+          "dayName": "Sunday",
+          "workout": {
+            "id": "8-6",
+            "type": "LongRun",
+            "customName": null,
+            "distance": 27,
+            "heartRateZone": "Zone2",
+            "description": "Long run at easy pace - build endurance",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        }
+      ]
+    },
+    {
+      "weekNumber": 9,
+      "phase": "Build",
+      "startDate": "2026-06-15",
+      "endDate": "2026-06-21",
+      "totalMiles": 87,
+      "days": [
+        {
+          "date": "2026-06-15",
+          "dayName": "Monday",
+          "workout": {
+            "id": "9-0",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 13,
+            "heartRateZone": "Zone2",
+            "description": "Easy aerobic run",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-06-16",
+          "dayName": "Tuesday",
+          "workout": {
+            "id": "9-1",
+            "type": "TempoRun",
+            "customName": null,
+            "distance": 19,
+            "heartRateZone": "Zone3",
+            "description": "Tempo run - moderately hard sustainable pace",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-06-17",
+          "dayName": "Wednesday",
+          "workout": {
+            "id": "9-2",
+            "type": "HillRepeats",
+            "customName": null,
+            "distance": 14,
+            "heartRateZone": "Zone4",
+            "description": "Hill repeats - build strength and power",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-06-18",
+          "dayName": "Thursday",
+          "workout": null
+        },
+        {
+          "date": "2026-06-19",
+          "dayName": "Friday",
+          "workout": null
+        },
+        {
+          "date": "2026-06-20",
+          "dayName": "Saturday",
+          "workout": {
+            "id": "9-5",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 9,
+            "heartRateZone": "Zone2",
+            "description": "Easy aerobic run - build base fitness",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-06-21",
+          "dayName": "Sunday",
+          "workout": {
+            "id": "9-6",
+            "type": "LongRun",
+            "customName": null,
+            "distance": 32,
+            "heartRateZone": "Zone2",
+            "description": "Long run at easy pace - build endurance",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        }
+      ]
+    },
+    {
+      "weekNumber": 10,
+      "phase": "Peak",
+      "startDate": "2026-06-29",
+      "endDate": "2026-07-05",
+      "totalMiles": 79,
+      "days": [
+        {
+          "date": "2026-06-29",
+          "dayName": "Monday",
+          "workout": {
+            "id": "10-0",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 12,
+            "heartRateZone": "Zone2",
+            "description": "Easy aerobic run",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-06-30",
+          "dayName": "Tuesday",
+          "workout": {
+            "id": "10-1",
+            "type": "Intervals",
+            "customName": null,
+            "distance": 18,
+            "heartRateZone": "Zone4",
+            "description": "Interval training - build speed and power",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-07-01",
+          "dayName": "Wednesday",
+          "workout": {
+            "id": "10-2",
+            "type": "TempoRun",
+            "customName": null,
+            "distance": 13,
+            "heartRateZone": "Zone3",
+            "description": "Tempo run - race pace effort",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-07-02",
+          "dayName": "Thursday",
+          "workout": null
+        },
+        {
+          "date": "2026-07-03",
+          "dayName": "Friday",
+          "workout": null
+        },
+        {
+          "date": "2026-07-04",
+          "dayName": "Saturday",
+          "workout": {
+            "id": "10-5",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 9,
+            "heartRateZone": "Zone2",
+            "description": "Easy aerobic run - build base fitness",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-07-05",
+          "dayName": "Sunday",
+          "workout": {
+            "id": "10-6",
+            "type": "LongRun",
+            "customName": null,
+            "distance": 27,
+            "heartRateZone": "Zone2",
+            "description": "Long run at easy pace - build endurance",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        }
+      ]
+    },
+    {
+      "weekNumber": 11,
+      "phase": "Peak",
+      "startDate": "2026-07-13",
+      "endDate": "2026-07-19",
+      "totalMiles": 99,
+      "days": [
+        {
+          "date": "2026-07-13",
+          "dayName": "Monday",
+          "workout": {
+            "id": "11-0",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 15,
+            "heartRateZone": "Zone2",
+            "description": "Easy aerobic run",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-07-14",
+          "dayName": "Tuesday",
+          "workout": {
+            "id": "11-1",
+            "type": "Intervals",
+            "customName": null,
+            "distance": 24,
+            "heartRateZone": "Zone4",
+            "description": "Interval training - build speed and power",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-07-15",
+          "dayName": "Wednesday",
+          "workout": {
+            "id": "11-2",
+            "type": "TempoRun",
+            "customName": null,
+            "distance": 16,
+            "heartRateZone": "Zone3",
+            "description": "Tempo run - race pace effort",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-07-16",
+          "dayName": "Thursday",
+          "workout": null
+        },
+        {
+          "date": "2026-07-17",
+          "dayName": "Friday",
+          "workout": null
+        },
+        {
+          "date": "2026-07-18",
+          "dayName": "Saturday",
+          "workout": {
+            "id": "11-5",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 11,
+            "heartRateZone": "Zone2",
+            "description": "Easy aerobic run - build base fitness",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-07-19",
+          "dayName": "Sunday",
+          "workout": {
+            "id": "11-6",
+            "type": "LongRun",
+            "customName": null,
+            "distance": 33,
+            "heartRateZone": "Zone2",
+            "description": "Long run at easy pace - build endurance",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        }
+      ]
+    },
+    {
+      "weekNumber": 12,
+      "phase": "Peak (Recovery)",
+      "startDate": "2026-07-20",
+      "endDate": "2026-07-26",
+      "totalMiles": 84,
+      "days": [
+        {
+          "date": "2026-07-20",
+          "dayName": "Monday",
+          "workout": {
+            "id": "12-0",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 13,
+            "heartRateZone": "Zone1",
+            "description": "Recovery run - very easy pace",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-07-21",
+          "dayName": "Tuesday",
+          "workout": {
+            "id": "12-1",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 16,
+            "heartRateZone": "Zone1",
+            "description": "Recovery run - very easy pace",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-07-22",
+          "dayName": "Wednesday",
+          "workout": {
+            "id": "12-2",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 17,
+            "heartRateZone": "Zone1",
+            "description": "Recovery run - very easy pace",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-07-23",
+          "dayName": "Thursday",
+          "workout": null
+        },
+        {
+          "date": "2026-07-24",
+          "dayName": "Friday",
+          "workout": null
+        },
+        {
+          "date": "2026-07-25",
+          "dayName": "Saturday",
+          "workout": {
+            "id": "12-5",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 16,
+            "heartRateZone": "Zone1",
+            "description": "Recovery run - very easy pace",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-07-26",
+          "dayName": "Sunday",
+          "workout": {
+            "id": "12-6",
+            "type": "LongRun",
+            "customName": null,
+            "distance": 22,
+            "heartRateZone": "Zone1",
+            "description": "Recovery long run - very easy pace",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        }
+      ]
+    },
+    {
+      "weekNumber": 13,
+      "phase": "Peak",
+      "startDate": "2026-08-03",
+      "endDate": "2026-08-09",
+      "totalMiles": 101,
+      "days": [
+        {
+          "date": "2026-08-03",
+          "dayName": "Monday",
+          "workout": {
+            "id": "13-0",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 15,
+            "heartRateZone": "Zone2",
+            "description": "Easy aerobic run",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-08-04",
+          "dayName": "Tuesday",
+          "workout": {
+            "id": "13-1",
+            "type": "Intervals",
+            "customName": null,
+            "distance": 23,
+            "heartRateZone": "Zone4",
+            "description": "Interval training - build speed and power",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-08-05",
+          "dayName": "Wednesday",
+          "workout": {
+            "id": "13-2",
+            "type": "TempoRun",
+            "customName": null,
+            "distance": 15,
+            "heartRateZone": "Zone3",
+            "description": "Tempo run - race pace effort",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-08-06",
+          "dayName": "Thursday",
+          "workout": null
+        },
+        {
+          "date": "2026-08-07",
+          "dayName": "Friday",
+          "workout": null
+        },
+        {
+          "date": "2026-08-08",
+          "dayName": "Saturday",
+          "workout": {
+            "id": "13-5",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 12,
+            "heartRateZone": "Zone2",
+            "description": "Easy aerobic run - build base fitness",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-08-09",
+          "dayName": "Sunday",
+          "workout": {
+            "id": "13-6",
+            "type": "LongRun",
+            "customName": null,
+            "distance": 36,
+            "heartRateZone": "Zone2",
+            "description": "Long run at easy pace - build endurance",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        }
+      ]
+    },
+    {
+      "weekNumber": 14,
+      "phase": "Taper (Recovery)",
+      "startDate": "2026-08-17",
+      "endDate": "2026-08-23",
+      "totalMiles": 66,
+      "days": [
+        {
+          "date": "2026-08-17",
+          "dayName": "Monday",
+          "workout": {
+            "id": "14-0",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 10,
+            "heartRateZone": "Zone1",
+            "description": "Recovery run - very easy pace",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-08-18",
+          "dayName": "Tuesday",
+          "workout": {
+            "id": "14-1",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 12,
+            "heartRateZone": "Zone1",
+            "description": "Recovery run - very easy pace",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-08-19",
+          "dayName": "Wednesday",
+          "workout": {
+            "id": "14-2",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 13,
+            "heartRateZone": "Zone1",
+            "description": "Recovery run - very easy pace",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-08-20",
+          "dayName": "Thursday",
+          "workout": null
+        },
+        {
+          "date": "2026-08-21",
+          "dayName": "Friday",
+          "workout": null
+        },
+        {
+          "date": "2026-08-22",
+          "dayName": "Saturday",
+          "workout": {
+            "id": "14-5",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 12,
+            "heartRateZone": "Zone1",
+            "description": "Recovery run - very easy pace",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-08-23",
+          "dayName": "Sunday",
+          "workout": {
+            "id": "14-6",
+            "type": "LongRun",
+            "customName": null,
+            "distance": 19,
+            "heartRateZone": "Zone1",
+            "description": "Recovery long run - very easy pace",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        }
+      ]
+    },
+    {
+      "weekNumber": 15,
+      "phase": "Taper",
+      "startDate": "2026-08-24",
+      "endDate": "2026-08-30",
+      "totalMiles": 46,
+      "days": [
+        {
+          "date": "2026-08-24",
+          "dayName": "Monday",
+          "workout": {
+            "id": "15-0",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 7,
+            "heartRateZone": "Zone2",
+            "description": "Easy aerobic run",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-08-25",
+          "dayName": "Tuesday",
+          "workout": {
+            "id": "15-1",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 10,
+            "heartRateZone": "Zone2",
+            "description": "Easy recovery run",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-08-26",
+          "dayName": "Wednesday",
+          "workout": {
+            "id": "15-2",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 7,
+            "heartRateZone": "Zone2",
+            "description": "Easy aerobic run",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-08-27",
+          "dayName": "Thursday",
+          "workout": null
+        },
+        {
+          "date": "2026-08-28",
+          "dayName": "Friday",
+          "workout": null
+        },
+        {
+          "date": "2026-08-29",
+          "dayName": "Saturday",
+          "workout": {
+            "id": "15-5",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 5,
+            "heartRateZone": "Zone2",
+            "description": "Short recovery run - easy pace",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-08-30",
+          "dayName": "Sunday",
+          "workout": {
+            "id": "15-6",
+            "type": "LongRun",
+            "customName": null,
+            "distance": 17,
+            "heartRateZone": "Zone2",
+            "description": "Long run at easy pace - build endurance",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        }
+      ]
+    },
+    {
+      "weekNumber": 16,
+      "phase": "Taper",
+      "startDate": "2026-08-31",
+      "endDate": "2026-09-06",
+      "totalMiles": 3,
+      "days": [
+        {
+          "date": "2026-08-31",
+          "dayName": "Monday",
+          "workout": {
+            "id": "16-0",
+            "type": "EasyRun",
+            "customName": null,
+            "distance": 3,
+            "heartRateZone": "Zone2",
+            "description": "Easy aerobic run",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-09-01",
+          "dayName": "Tuesday",
+          "workout": {
+            "id": "16-1",
+            "type": "LongRun",
+            "customName": null,
+            "distance": null,
+            "heartRateZone": null,
+            "description": "Race Day",
+            "isDoubleDay": false,
+            "workout2": null
+          }
+        },
+        {
+          "date": "2026-09-02",
+          "dayName": "Wednesday",
+          "workout": null
+        },
+        {
+          "date": "2026-09-03",
+          "dayName": "Thursday",
+          "workout": null
+        },
+        {
+          "date": "2026-09-04",
+          "dayName": "Friday",
+          "workout": null
+        },
+        {
+          "date": "2026-09-05",
+          "dayName": "Saturday",
+          "workout": null
+        },
+        {
+          "date": "2026-09-06",
+          "dayName": "Sunday",
+          "workout": null
+        }
+      ]
+    }
+  ],
+  "createdAt": "2025-10-06T12:00:02.337Z"
+}

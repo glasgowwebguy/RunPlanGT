@@ -1,0 +1,26 @@
+{
+  "name": "workers",
+  "version": "1.0.0",
+  "description": "RunPlan Cloudflare Worker API",
+  "main": "index.js",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "./deploy.sh",
+    "deploy:force": "./deploy.sh --yes",
+    "secrets": "./update-secrets.sh",
+    "tail": "wrangler tail",
+    "logs": "wrangler tail",
+    "test": "./test-endpoints.sh",
+    "test:local": "./test-endpoints.sh http://localhost:8787",
+    "test:prod": "./test-endpoints.sh https://runplan.run"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@hono/node-server": "^1.19.5",
+    "hono": "^4.9.11",
+    "stripe": "^19.1.0"
+  }
+}
